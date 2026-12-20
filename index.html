@@ -16,8 +16,14 @@
   <meta property="og:title" content="SASUPPLY SZ-12 · Waterless Nebulizers, BLDC Hair Stylers, LED Skincare Mist & Oral Care Appliances (24 SKUs)" />
   <meta property="og:description" content="24 white-label personal care & atomization appliance SKUs — waterless nebulizers, high-speed hair tech, LED/mist skincare, oral care — CE/FCC/RoHS/UN38.3 certified, exported from Shenzhen/Qingdao." />
   <meta property="og:url" content="https://personalcare.sasupply.cn/" />
+  <meta property="og:image" content="https://personalcare.sasupply.cn/assets/layers/s1-scene.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://personalcare.sasupply.cn/assets/layers/s1-scene.webp" />
   <link rel="canonical" href="https://personalcare.sasupply.cn/" />
+  <link rel="preload" as="image" href="assets/mobile/m-s1.webp" media="(max-width: 767px)" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/layers/s1-scene.webp" media="(min-width: 768px)" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/layers/s1-mid.webp" media="(min-width: 768px)" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/layers/s1-near.webp" media="(min-width: 768px)" type="image/webp" />
 
   <!-- Favicon (zero /favicon.ico 404) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111927'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family=' -apple-system,Inter,sans-serif' font-weight='800' font-size='26'%3ESA%3C/text%3E%3Ccircle cx='51' cy='14' r='5' fill='%23059669'/%3E%3C/svg%3E" />
@@ -142,7 +148,10 @@
       visibility: visible;
     }
 
-    #scene-1 { z-index: 1; }
+    #scene-1 {
+      z-index: 1;
+      background: #0F1924 url("data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADwBgCdASowABsAPt1mrE+opaQiKrgKARAbiWMAxN9uYA9anGiWf5azLhoI217F1cm7vRnaSXlFuCN2HFhQ/9YAAP7tgVc5YjngZWP3s6i8iwGuCYlCv+MNfDOpi+TLogkpIegHSVd78udijv1wP8qcfpWkozGlQVgUeTyN80v9tBBZ709tFlfiSqUmfnyGeQdq4p6L0v7s9Ui60u26Rgn4oHnu3vUIWrRkNrQQCddybjd8yUA7fHRcjW6yVNibGxmEzr+AAAA=") center / cover no-repeat;
+    }
     #scene-2 { z-index: 2; }
     #scene-3 { z-index: 3; }
     #scene-4 { z-index: 4; }
@@ -158,6 +167,10 @@
       user-select: none;
       -webkit-user-drag: none;
       transform-origin: center center;
+    }
+
+    img[data-src]:not([src]) {
+      opacity: 0;
     }
 
     .plane-mid-bottom {
@@ -1164,58 +1177,6 @@
       transform: translateY(0);
     }
 
-    /* Dev-Only Shift+D Asset Drawer (Stripped in Production Zip) */
-    .dev-only.asset-drawer {
-      position: fixed;
-      top: 0;
-      right: -420px;
-      width: 390px;
-      max-width: 92vw;
-      height: 100dvh;
-      background-color: #0E1924;
-      color: var(--ink-ivory);
-      z-index: 300;
-      box-shadow: -8px 0 28px rgba(4, 10, 16, 0.5);
-      transition: right 0.24s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .dev-only.asset-drawer.open {
-      right: 0;
-    }
-
-    .dev-head {
-      padding: 14px 16px;
-      background-color: #081018;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(248, 245, 239, 0.12);
-    }
-
-    .dev-list {
-      padding: 14px 16px;
-      overflow-y: auto;
-      flex: 1;
-      display: grid;
-      gap: 10px;
-    }
-
-    .dev-slot {
-      background-color: rgba(248, 245, 239, 0.06);
-      border: 1px solid rgba(248, 245, 239, 0.12);
-      border-radius: 6px;
-      padding: 9px 10px;
-      font-size: 11.5px;
-    }
-
-    .dev-slot input[type="file"] {
-      margin-top: 5px;
-      width: 100%;
-      font-size: 11px;
-    }
-
     .plane-mobile-full {
       display: none;
       z-index: 12;
@@ -1275,6 +1236,10 @@
 
       .scene-stack .plane-mobile-full {
         display: block !important;
+      }
+
+      #scene-1 {
+        background-image: url("data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACwBgCdASobADAAPtFWpkyoJKOiMBqtUQAaCWMAnTOAgTrbyJyWBD/W2KNlT7Ol7voDQo8diuS6sn1sfIpySAD+qbB8Cke1GhLJTFNroGIIBcwHf5m2DFoQ+8s6acQ1hFHBRBY+4mDvHwFkJySfcWLtDIkhVqqFnb3Tn46x2EuUtZEv186NiCHzYFDZGh4u4FVN8ziwLYDfFLfn8uuM80BP1AhbdazUKS5gxTEIAQUnyzls28XfpdOdePktES1ZMAAAAA==");
       }
 
       /* Mobile Two-Deck Floating Glass Header respecting notch safe-area */
@@ -1547,55 +1512,68 @@
     <div id="stage-169">
       <!-- Scene 1: Opening Cover - 5-Station Industrial Design Showroom -->
       <section id="scene-1" class="scene-stack is-active" aria-label="Personal Care and Atomization Hardware Cover">
-        <img id="img-s1-scene" class="plane-img z-scene" data-slot="s1-scene" src="assets/layers/s1-scene.webp" alt="Sunlit architectural industrial design showroom" />
-        <img id="img-s1-mobile" class="plane-img plane-mobile-full" data-slot="m-s1" src="assets/mobile/m-s1.webp" alt="SZ-12 vertical personal care and atomization showroom cover" />
+        <img id="img-s1-scene" class="plane-img z-scene" data-slot="s1-scene" data-src="assets/layers/s1-scene.webp" width="1344" height="756" decoding="async" alt="Sunlit architectural industrial design showroom" />
+        <img id="img-s1-mobile" class="plane-img plane-mobile-full" data-slot="m-s1" data-src="assets/mobile/m-s1.webp" width="756" height="1344" decoding="async" alt="SZ-12 vertical personal care and atomization showroom cover" />
         <div id="cover-title-layer" class="z-cover-title">
           <h1 class="cover-giant-word" data-i18n="coverWord">CARE HARDWARE</h1>
         </div>
-        <img id="img-s1-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s1-mid" src="assets/layers/s1-mid.webp" alt="Walnut and travertine island with 5 white-label personal care appliances" />
-        <img id="img-s1-near" class="plane-img z-near" data-slot="s1-near" src="assets/layers/s1-near.webp" alt="Sunlit foreground indoor olive branches" />
+        <img id="img-s1-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s1-mid" data-src="assets/layers/s1-mid.webp" width="1344" height="756" decoding="async" alt="Walnut and travertine island with 5 white-label personal care appliances" />
+        <img id="img-s1-near" class="plane-img z-near" data-slot="s1-near" data-src="assets/layers/s1-near.webp" width="1344" height="756" decoding="async" alt="Sunlit foreground indoor olive branches" />
       </section>
 
       <!-- Scene 2: Bernoulli Waterless Cold-Air Atomization & Sub-30dB Precision -->
       <section id="scene-2" class="scene-stack" aria-label="Waterless Cold-Air Nebulizer and Spa Vanity Suite">
-        <img id="img-s2-scene" class="plane-img z-scene" data-slot="s2-scene" src="assets/layers/s2-scene.webp" alt="Travertine vanity with waterless aroma nebulizer micro-mist and beauty wand" />
-        <img id="img-s2-mobile" class="plane-img plane-mobile-full" data-slot="m-s2" src="assets/mobile/m-s2.webp" alt="Waterless cold-air essential oil nebulizer on sunlit travertine vanity" />
-        <img id="img-s2-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s2-mid" src="assets/layers/s2-mid.webp" alt="Rigid white magnetic sample box and anodized aluminum CMF swatch fan" />
-        <img id="img-s2-near" class="plane-img z-near" data-slot="s2-near" src="assets/layers/s2-near.webp" alt="Foreground sunlit olive leaves" />
+        <img id="img-s2-scene" class="plane-img z-scene" data-slot="s2-scene" data-src="assets/layers/s2-scene.webp" width="1344" height="756" decoding="async" alt="Travertine vanity with waterless aroma nebulizer micro-mist and beauty wand" />
+        <img id="img-s2-mobile" class="plane-img plane-mobile-full" data-slot="m-s2" data-src="assets/mobile/m-s2.webp" width="756" height="1344" decoding="async" alt="Waterless cold-air essential oil nebulizer on sunlit travertine vanity" />
+        <img id="img-s2-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s2-mid" data-src="assets/layers/s2-mid.webp" width="1344" height="756" decoding="async" alt="Rigid white magnetic sample box and anodized aluminum CMF swatch fan" />
+        <img id="img-s2-near" class="plane-img z-near" data-slot="s2-near" data-src="assets/layers/s2-near.webp" width="1344" height="756" decoding="async" alt="Foreground sunlit olive leaves" />
       </section>
 
       <!-- Scene 3: 110,000 RPM Brushless Hair Tech & 650nm Beauty Devices -->
       <section id="scene-3" class="scene-stack" aria-label="High-Speed Brushless Hair Dryers and Red-Light Skincare Wands">
-        <img id="img-s3-scene" class="plane-img z-scene" data-slot="s3-scene" src="assets/layers/s3-scene.webp" alt="Modern micro-cement and loft-window design studio" />
-        <img id="img-s3-mobile" class="plane-img plane-mobile-full" data-slot="m-s3" src="assets/mobile/m-s3.webp" alt="Rose-titanium brushless hair dryer and 650nm red-light EMS skincare wand" />
-        <img id="img-s3-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s3-mid" src="assets/layers/s3-mid.webp" alt="Rose-titanium and slate-navy brushless hair dryers and 650nm beauty wand" />
-        <img id="img-s3-near" class="plane-img z-near" data-slot="s3-near" src="assets/layers/s3-near.webp" alt="Foreground indoor architectural greenery" />
+        <img id="img-s3-scene" class="plane-img z-scene" data-slot="s3-scene" data-src="assets/layers/s3-scene.webp" width="1344" height="756" decoding="async" alt="Modern micro-cement and loft-window design studio" />
+        <img id="img-s3-mobile" class="plane-img plane-mobile-full" data-slot="m-s3" data-src="assets/mobile/m-s3.webp" width="756" height="1344" decoding="async" alt="Rose-titanium brushless hair dryer and 650nm red-light EMS skincare wand" />
+        <img id="img-s3-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s3-mid" data-src="assets/layers/s3-mid.webp" width="1344" height="756" decoding="async" alt="Rose-titanium and slate-navy brushless hair dryers and 650nm beauty wand" />
+        <img id="img-s3-near" class="plane-img z-near" data-slot="s3-near" data-src="assets/layers/s3-near.webp" width="1344" height="756" decoding="async" alt="Foreground indoor architectural greenery" />
       </section>
 
       <!-- Scene 4: SZ-12 Shenzhen 24-Hour Powered Burn-In Aging & ESD QC Floor -->
       <section id="scene-4" class="scene-stack" aria-label="24-Hour Powered Burn-In Aging Rack and ESD Final Inspection">
-        <img id="img-s4-scene" class="plane-img z-scene" data-slot="s4-scene" src="assets/layers/s4-scene.webp" alt="SZ-12 Shenzhen 24-hour powered burn-in aging rack and ESD QC engineer" />
-        <img id="img-s4-mobile" class="plane-img plane-mobile-full" data-slot="m-s4" src="assets/mobile/m-s4.webp" alt="Shenzhen ESD cleanroom 24-hour powered burn-in aging rack and QC engineer" />
-        <img id="img-s4-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s4-mid" src="assets/layers/s4-mid.webp" alt="ESD table corner with open molded-tray white OEM sample boxes" />
-        <img id="img-s4-near" class="plane-img z-near" data-slot="s4-near" src="assets/layers/s4-near.webp" alt="Foreground anodized aluminum aging rack frame" />
+        <img id="img-s4-scene" class="plane-img z-scene" data-slot="s4-scene" data-src="assets/layers/s4-scene.webp" width="1344" height="756" decoding="async" alt="SZ-12 Shenzhen 24-hour powered burn-in aging rack and ESD QC engineer" />
+        <img id="img-s4-mobile" class="plane-img plane-mobile-full" data-slot="m-s4" data-src="assets/mobile/m-s4.webp" width="756" height="1344" decoding="async" alt="Shenzhen ESD cleanroom 24-hour powered burn-in aging rack and QC engineer" />
+        <img id="img-s4-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s4-mid" data-src="assets/layers/s4-mid.webp" width="1344" height="756" decoding="async" alt="ESD table corner with open molded-tray white OEM sample boxes" />
+        <img id="img-s4-near" class="plane-img z-near" data-slot="s4-near" data-src="assets/layers/s4-near.webp" width="1344" height="756" decoding="async" alt="Foreground anodized aluminum aging rack frame" />
       </section>
 
       <!-- Scene 5: Finale - UN38.3 Certified Export & Jiaozhou JZ-13 Consolidation Hub -->
       <section id="scene-5" class="scene-stack" aria-label="UN38.3 Export Palletizing and Container BOM Finale">
-        <img id="img-s5-scene" class="plane-img z-scene" data-slot="s5-scene" src="assets/layers/s5-scene.webp" alt="Export consolidation bay with stretch-wrapped plain kraft pallets" />
-        <img id="img-s5-mobile" class="plane-img plane-mobile-full" data-slot="m-s5" src="assets/mobile/m-s5.webp" alt="Executive slate-graphite personal care export hardware and rigid gift box" />
-        <img id="img-s5-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s5-mid" src="assets/layers/s5-mid.webp" alt="Walnut sample desk with rigid box, anodized CMF plates and kraft carton" />
-        <img id="img-s5-near" class="plane-img z-near" data-slot="s5-near" src="assets/layers/s5-near.webp" alt="Foreground stretch-wrapped plain kraft cartons on wooden pallet" />
+        <img id="img-s5-scene" class="plane-img z-scene" data-slot="s5-scene" data-src="assets/layers/s5-scene.webp" width="1344" height="756" decoding="async" alt="Export consolidation bay with stretch-wrapped plain kraft pallets" />
+        <img id="img-s5-mobile" class="plane-img plane-mobile-full" data-slot="m-s5" data-src="assets/mobile/m-s5.webp" width="756" height="1344" decoding="async" alt="Executive slate-graphite personal care export hardware and rigid gift box" />
+        <img id="img-s5-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s5-mid" data-src="assets/layers/s5-mid.webp" width="1344" height="756" decoding="async" alt="Walnut sample desk with rigid box, anodized CMF plates and kraft carton" />
+        <img id="img-s5-near" class="plane-img z-near" data-slot="s5-near" data-src="assets/layers/s5-near.webp" width="1344" height="756" decoding="async" alt="Foreground stretch-wrapped plain kraft cartons on wooden pallet" />
       </section>
 
       <!-- Physical One-Way Architectural Transition Layers -->
-      <img id="wipe-pier-layer" class="plane-img" data-slot="wipe-pier" src="assets/layers/wipe-pier.webp" alt="" aria-hidden="true" />
+      <img id="wipe-pier-layer" class="plane-img" data-slot="wipe-pier" data-src="assets/layers/wipe-pier.webp" width="1344" height="756" decoding="async" alt="" aria-hidden="true" />
       <div id="wipe-doors-layer" aria-hidden="true">
-        <img id="door-left-img" class="door-panel door-left" data-slot="door-left" src="assets/layers/door-left.webp" alt="" />
-        <img id="door-right-img" class="door-panel door-right" data-slot="door-right" src="assets/layers/door-right.webp" alt="" />
+        <img id="door-left-img" class="door-panel door-left" data-slot="door-left" data-src="assets/layers/door-left.webp" width="672" height="756" decoding="async" alt="" />
+        <img id="door-right-img" class="door-panel door-right" data-slot="door-right" data-src="assets/layers/door-right.webp" width="672" height="756" decoding="async" alt="" />
       </div>
     </div>
   </main>
+  <script>
+    (function () {
+      var isMob = window.innerWidth <= 767;
+      var ids = isMob ? ["img-s1-mobile"] : ["img-s1-scene", "img-s1-mid", "img-s1-near"];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el && el.dataset.src && !el.getAttribute("src")) {
+          if (i < 2) el.setAttribute("fetchpriority", "high");
+          el.src = el.dataset.src;
+        }
+      }
+    })();
+  </script>
 
   <!-- Chapter Copy Pockets -->
   <div id="copy-overlay">
@@ -1747,7 +1725,7 @@
         <div id="cview-craft" class="is-hidden">
           <div class="craft-grid">
             <article class="craft-card">
-              <img data-slot="slot-03" src="assets/cards/slot-03.webp" alt="Bernoulli waterless cold-air essential oil micro-atomization" />
+              <img data-slot="slot-03" data-src="assets/cards/slot-03.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Bernoulli waterless cold-air essential oil micro-atomization" />
               <div class="craft-card-body">
                 <h4 data-i18n="craft1Title">Bernoulli Cold-Air Neat Oil Micro-Atomization</h4>
                 <p data-i18n="craft1Text">Precision CNC brass-and-316L venturi nozzles shatter undiluted essential oils into 1 to 3 micron dry mist particles without water, heat, or ultrasonic tank scaling.</p>
@@ -1755,7 +1733,7 @@
               </div>
             </article>
             <article class="craft-card">
-              <img data-slot="slot-01" src="assets/cards/slot-01.webp" alt="Unified anodized aluminum and soft-touch CMF industrial design family" />
+              <img data-slot="slot-01" data-src="assets/cards/slot-01.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Unified anodized aluminum and soft-touch CMF industrial design family" />
               <div class="craft-card-body">
                 <h4 data-i18n="craft2Title">180-Mesh Bead-Blasted Anodized &amp; Velvet CMF</h4>
                 <p data-i18n="craft2Text">Synchronized Pantone CMF lines across 6063-T6 anodized aluminum shells, UV-cured velvet soft-touch polycarbonate, and PVD satin metallic accent collars.</p>
@@ -1763,7 +1741,7 @@
               </div>
             </article>
             <article class="craft-card">
-              <img data-slot="slot-02" src="assets/cards/slot-02.webp" alt="24-hour powered burn-in aging rack and ESD PCBA testing" />
+              <img data-slot="slot-02" data-src="assets/cards/slot-02.webp" width="1280" height="720" loading="lazy" decoding="async" alt="24-hour powered burn-in aging rack and ESD PCBA testing" />
               <div class="craft-card-body">
                 <h4 data-i18n="craft3Title">24-Hour Full-Load PCBA &amp; Battery BMS Aging</h4>
                 <p data-i18n="craft3Text">100% of finished units run continuous charge-discharge thermal cycling, NTC over-temperature cutoff verification, and EMC radiated-emission pre-scans before packing.</p>
@@ -1915,7 +1893,7 @@
       <div class="dlg-body">
         <div class="comp-grid">
           <div class="comp-box">
-            <img data-slot="slot-02" src="assets/cards/slot-02.webp" alt="SZ-12 24-Hour Powered Burn-In Aging Rack and ESD QC Floor" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:14px;" />
+            <img data-slot="slot-02" data-src="assets/cards/slot-02.webp" width="1280" height="720" loading="lazy" decoding="async" alt="SZ-12 24-Hour Powered Burn-In Aging Rack and ESD QC Floor" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:14px;" />
             <h4 data-i18n="qcTitle">30 / 40 / 30 Milestone Buyer-Protection Settlement</h4>
             <p style="font-size:13px;color:var(--ink-body);" data-i18n="qcDesc">Every batch completes 24-hour full-load PCBA &amp; appliance burn-in aging, Hi-Pot dielectric safety testing, and UN38.3 battery packaging verification prior to palletizing.</p>
             <div class="ms-grid tabular">
@@ -1959,19 +1937,6 @@
 
   <div id="toast-banner" role="status" aria-live="polite"></div>
 
-  <!-- DEV-ONLY-HTML-START -->
-  <aside id="dev-asset-drawer" class="dev-only asset-drawer" aria-label="Developer SZ-12 Layer and Card Drawer">
-    <div class="dev-head">
-      <strong>SZ-12 2.5D Layer Drawer (Shift + D)</strong>
-      <button type="button" onclick="toggleDevDrawer()" style="background:transparent;border:1px solid #678;color:#F8F5EF;padding:4px 9px;border-radius:4px;cursor:pointer;">Close</button>
-    </div>
-    <div id="dev-drawer-slots" class="dev-list"></div>
-    <div style="padding:12px 16px;border-top:1px solid rgba(248,245,239,0.12);">
-      <button type="button" onclick="resetAllSlots()" style="width:100%;padding:8px;background:#B86443;color:#F8F5EF;border:none;border-radius:4px;font-weight:700;cursor:pointer;">Reset All Layers to Default</button>
-    </div>
-  </aside>
-  <!-- DEV-ONLY-HTML-END -->
-
   <script>
     var urlParams = new URLSearchParams(window.location.search);
     var qaScreenshotMode = urlParams.get("screenshot") === "1";
@@ -1999,121 +1964,17 @@
     var smoothPtrX = 0;
     var smoothPtrY = 0;
 
-    var I18N = {
-      en: {
-        coverWord: "CARE HARDWARE",
-        mobileScrollHint: "Scroll to explore 5 chapters ↓",
-        cornerBrand: "SASUPPLY · SZ-12 | Personal Care & Atomization OEM",
-        cornerCatalog: "4 Core Lines & 24-SKU",
-        cornerBom: "BOM & RFQ:",
-        cornerCompany: "24h Aging & JZ-13",
-        b2Title: "Pure essential oil mist without water.",
-        b2Body: "CNC-machined 6063 anodized aluminum chambers atomize neat essential oils directly from 15ml to 100ml glass bottles at under 28 dB, powered by UN38.3-certified 5,000 mAh lithium cells.",
-        b2Btn1: "Explore 4 Core Hardware Lines",
-        b2Btn2: "Atomization & CMF Specs",
-        b3Title: "Brushless airflow and multi-modal skincare.",
-        b3Body: "Spanning 110,000 RPM smart-thermal BLDC hair stylers, 650nm red-light EMS sculpting wands, 316L piezo nano-mist sprayers, and IPX7 oral care certified to CE-EMC, FCC, and RoHS.",
-        b3Btn1: "Inspect Skincare & Mist SKUs",
-        b3Btn2: "BLDC Hair Tech Carton Table",
-        b4Title: "Every unit passes 24-hour powered aging.",
-        b4Body: "Backed by 220,000-unit monthly locked capacity and 18 to 25 day lead times. All PCBA boards, BMS battery protection circuits, and brushless motors undergo full-load 24-hour burn-in aging.",
-        b4Btn1: "Open 24-SKU UN38.3 Carton Table",
-        b4Btn2: "24h Aging & 30/40/30 Terms",
-        b5Title: "Ship certified hardware ex-Shenzhen or Qingdao.",
-        b5Body: "Consolidate trial cartons or full 20GP and 40HQ loads across 24 white-label appliances with complete CE-EMC, FCC, RoHS, and UN38.3 MSDS battery transport files via our JZ-13 hub. Direct desk: Wade Zuo (+86 15376737107 · wade@sasupply.cn).",
-        b5Btn1: "Configure Trial / 20GP / 40HQ BOM",
-        b5Btn2: "4 Core Lines & 24 SKUs",
-        b5Btn3: "Corporate & JZ-13 Hub",
-        dlgCatTitle: "SZ-12 White-Label Personal Care & Atomization Electronics Showroom",
-        dlgCatSub: "CE-EMC · FCC Part 15 · RoHS 2.0 · UN38.3 & MSDS Lithium Certified · 220,000 Units/Mo",
-        goToBomBtn: "Open BOM Calculator",
-        btnClose: "Close",
-        tabCapsules: "4 Core White-Label Hardware Lines",
-        tabSkus: "24-SKU Master Carton & Battery Table",
-        tabCraft: "Atomization, BLDC & PCBA Engineering",
-        dlgCatHint: "All units ship in unprinted rigid molded-tray gift boxes inside 5-ply drop-tested plain kraft cartons.",
-        catAll: "All 24 SKUs",
-        catAroma: "Waterless Nebulizers (6)",
-        catHair: "High-Speed Hair Tech (6)",
-        catSkin: "LED & Mist Skincare (6)",
-        catOral: "Oral & Grooming Care (6)",
-        searchPlaceholder: "Search SKU, nebulizer, BLDC, 650nm, UN38.3, mAh...",
-        thSku: "SKU Code",
-        thName: "Appliance Model & CMF Finish",
-        thMotor: "Core Module & Battery Spec",
-        thCert: "Compliance & Power",
-        thPcs: "Units / Ctn",
-        thDim: "Carton (cm) / CBM",
-        thGw: "G.W. (kg)",
-        thMoq: "MOQ",
-        thBom: "BOM Ctns",
-        tableFootNote: "Click + on any row to add master cartons directly into your LCL / 20GP / 40HQ container BOM.",
-        craft1Title: "Bernoulli Cold-Air Neat Oil Micro-Atomization",
-        craft1Text: "Precision CNC brass-and-316L venturi nozzles shatter undiluted essential oils into 1 to 3 micron dry mist particles without water, heat, or ultrasonic tank scaling.",
-        craft1Spec: "Acoustic Noise < 28 dB · Zero Water Residue",
-        craft2Title: "180-Mesh Bead-Blasted Anodized & Velvet CMF",
-        craft2Text: "Synchronized Pantone CMF lines across 6063-T6 anodized aluminum shells, UV-cured velvet soft-touch polycarbonate, and PVD satin metallic accent collars.",
-        craft2Spec: "48h Salt-Spray & Essential-Oil Corrosion Proof",
-        craft3Title: "24-Hour Full-Load PCBA & Battery BMS Aging",
-        craft3Text: "100% of finished units run continuous charge-discharge thermal cycling, NTC over-temperature cutoff verification, and EMC radiated-emission pre-scans before packing.",
-        craft3Spec: "UN38.3 / IEC 62133 Cell Safety · <0.15% DOA Rate",
-        bomTitle: "Interactive Trial / 20GP / 40HQ Appliance BOM & Direct RFQ Desk",
-        bomSub: "Calculates CBM, gross weight, UN38.3 battery carton mix & outputs zero-asterisk plain-text RFQ to Wade Zuo",
-        btnAddMoreSkus: "+ Add / Edit 24 SKUs",
-        presetTrial: "Hardware Trial Mix (8 Ctns)",
-        preset20: "20GP Retailer Load (460 Ctns)",
-        preset40: "40HQ Distributor Load (1,120 Ctns)",
-        presetClear: "Clear BOM",
-        modeLcl: "JZ-13 LCL (<15 CBM)",
-        mode20: "20GP (28.0 CBM)",
-        mode40: "40HQ (68.0 CBM)",
-        statCtnsLbl: "Master Cartons",
-        statPcsLbl: "Total Units",
-        statCbmLbl: "Volume (CBM)",
-        statGwLbl: "Gross Weight (kg)",
-        lblMarket: "Destination Voltage, Plug & Certification",
-        mktUs: "US / Canada (110-120V US Plug + USB-C · FCC / UN38.3)",
-        mktEu: "European Union (220-240V EU Plug · CE-EMC / RoHS / UN38.3)",
-        mktAu: "UK & Australia (230-240V UK/AU Plug · UKCA / RCM / UN38.3)",
-        mktUsb: "Cordless USB-C 5V/9V Only (CE / FCC / RoHS / UN38.3)",
-        lblCmf: "CMF Colorway Assortment",
-        cmfMix: "Champagne Gold + Rose-Titanium + Midnight Slate (1:1:1)",
-        cmfLight: "Satin Glacier Ivory + Champagne Sand-Gold Duo (1:1)",
-        cmfCustom: "Custom Exclusive Pantone Anodized / Soft-Touch Lot",
-        lblTrim: "OEM Logo & Rigid Gift Box Tier",
-        trmLaser: "Laser-Engraved Logo + Matte Rigid Box + Molded Tray",
-        trmBlank: "100% Blank White-Label Neutral Rigid Box + USB-C",
-        trmRetail: "Custom Retail Color Sleeve + Foil Box + Manual",
-        lblIncoterm: "Trade Term & Battery Logistics",
-        incFob: "FOB Shenzhen / Qingdao (30/40/30 · UN38.3 Dossier)",
-        incCif: "CIF Destination Port (Consolidated via JZ-13 Hub)",
-        incDdp: "DDP Door-to-Warehouse (UN3481 Lithium Cleared)",
-        lblBuyer: "Company / Buyer Name & Destination Port",
-        lblWindow: "Target Sample & Shipment Window",
-        buyerPlaceholder: "e.g. Aura Home & Beauty Tech - Los Angeles / Hamburg",
-        windowPlaceholder: "e.g. 5 working samples in 7d, bulk ship next month",
-        bomRightTitle: "Plain-Text RFQ Sheet (Zero-Asterisk Format)",
-        btnSendWa: "Send BOM via WhatsApp (+86 15376737107)",
-        btnSendMail: "Send BOM via Email (wade@sasupply.cn)",
-        btnCopyText: "Copy Plain-Text BOM Inquiry",
-        compDlgTitle: "SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd.",
-        compDlgSub: "Facility SZ-12 Shenzhen Personal Care & Atomization Base · Qingdao JZ-13 1,600 m2 Consolidation Hub",
-        qcTitle: "30 / 40 / 30 Milestone Buyer-Protection Settlement",
-        qcDesc: "Every batch completes 24-hour full-load PCBA & appliance burn-in aging, Hi-Pot dielectric safety testing, and UN38.3 battery packaging verification prior to palletizing.",
-        ms1Title: "PCBA & CMF Lock",
-        ms1Desc: "Locks certified cells, CNC/anodized CMF golden samples & box die-lines",
-        ms2Title: "24h Aging & AQL 2.5",
-        ms2Desc: "Payable after 24h burn-in aging log, EMC/UN38.3 check & AQL 2.5 report",
-        ms3Title: "Loading Video & B/L",
-        ms3Desc: "Full-process container loading video supervision & Ocean/Air B/L copy",
-        qcStepsHeading: "4-Stage Electronics Reliability & Safety Protocol",
-        footContactH: "Corporate Baseline & Direct Export Contact",
-        footEntityH: "Entity: SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd.",
-        footAddr: "Office: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China",
-        footHub: "Consolidation Hub: JZ-13 Self-Operated 1,600 m2 Export Warehouse, Jiaozhou, Qingdao (plus Shenzhen FCL direct loading)",
-        footDirector: "Sales Director: Wade Zuo"
-      }
-    };
+    var DOM = {};
+    var cachedMaxScroll = 1;
+    var cachedIsMobile = window.innerWidth <= 767;
+    var rafId = 0;
+    var stagePreloadMask = 0;
+    var stagePreloadMode = null;
+    var sequentialPreloadRunning = false;
+    var sequentialPreloadStarted = false;
+    var catalogCapsulesRendered = false;
+    var skuTableRendered = false;
+    var qcStepsRendered = false;
 
     var FLAGSHIP_CARDS = [
       {
@@ -2211,13 +2072,187 @@
       { std: "UN38.3 / JZ-13 Palletizing", titleEn: "ISTA 1.2m Drop-Test Carton & Multi-Port Consolidation", descEn: "Rigid inner boxes pack into 5-ply plain kraft cartons (with complete UN38.3 sea/air transport dossiers) for Shenzhen FCL or Qingdao JZ-13 multi-factory consolidation." }
     ];
 
+    /* Cached DOM refs & Viewport-Aware Progressive Stage Hydration */
+    function cacheDom() {
+      DOM = {
+        track: document.getElementById("scroll-track"),
+        stage: document.getElementById("stage-169"),
+        s1: document.getElementById("scene-1"),
+        s2: document.getElementById("scene-2"),
+        s3: document.getElementById("scene-3"),
+        s4: document.getElementById("scene-4"),
+        s5: document.getElementById("scene-5"),
+        pier: document.getElementById("wipe-pier-layer"),
+        doors: document.getElementById("wipe-doors-layer"),
+        doorL: document.getElementById("door-left-img"),
+        doorR: document.getElementById("door-right-img"),
+        titleEl: document.getElementById("cover-title-layer"),
+        cue: document.getElementById("mobile-scroll-cue"),
+        dots: document.querySelectorAll("#chapter-rail .rail-dot"),
+        beats: {
+          "beat-2": document.getElementById("beat-2"),
+          "beat-3": document.getElementById("beat-3"),
+          "beat-4": document.getElementById("beat-4"),
+          "beat-5": document.getElementById("beat-5")
+        },
+        desktop: {
+          s1Scene: document.getElementById("img-s1-scene"),
+          s1Mid: document.getElementById("img-s1-mid"),
+          s1Near: document.getElementById("img-s1-near"),
+          s2Scene: document.getElementById("img-s2-scene"),
+          s2Mid: document.getElementById("img-s2-mid"),
+          s2Near: document.getElementById("img-s2-near"),
+          s3Scene: document.getElementById("img-s3-scene"),
+          s3Mid: document.getElementById("img-s3-mid"),
+          s3Near: document.getElementById("img-s3-near"),
+          s4Scene: document.getElementById("img-s4-scene"),
+          s4Mid: document.getElementById("img-s4-mid"),
+          s4Near: document.getElementById("img-s4-near"),
+          s5Scene: document.getElementById("img-s5-scene"),
+          s5Mid: document.getElementById("img-s5-mid"),
+          s5Near: document.getElementById("img-s5-near")
+        },
+        mobile: [
+          document.getElementById("img-s1-mobile"),
+          document.getElementById("img-s2-mobile"),
+          document.getElementById("img-s3-mobile"),
+          document.getElementById("img-s4-mobile"),
+          document.getElementById("img-s5-mobile")
+        ]
+      };
+    }
+
+    function hydrateImg(el, priority) {
+      if (!el) return Promise.resolve();
+      if (!el.getAttribute("src") && el.dataset && el.dataset.src) {
+        if (priority) el.setAttribute("fetchpriority", priority);
+        el.src = el.dataset.src;
+      }
+      if (el.complete && el.naturalWidth > 0) return Promise.resolve();
+      if (el._loadPromise) return el._loadPromise;
+      el._loadPromise = new Promise(function (resolve) {
+        var settled = false;
+        var done = function () {
+          if (settled) return;
+          settled = true;
+          resolve();
+        };
+        el.addEventListener("load", function () {
+          if (typeof el.decode === "function") el.decode().then(done, done);
+          else done();
+        }, { once: true });
+        el.addEventListener("error", done, { once: true });
+      });
+      return el._loadPromise;
+    }
+
+    function hydrateContainerImgs(container) {
+      if (!container) return;
+      var imgs = container.querySelectorAll("img[data-src]:not([src])");
+      for (var i = 0; i < imgs.length; i++) {
+        hydrateImg(imgs[i]);
+      }
+    }
+
+    function getStageGroupElements(groupIdx, isMob) {
+      if (groupIdx === 0) {
+        return isMob ? [DOM.mobile[0]] : [DOM.desktop.s1Scene, DOM.desktop.s1Mid, DOM.desktop.s1Near];
+      }
+      if (groupIdx === 1) {
+        return isMob ? [DOM.pier, DOM.mobile[1]] : [DOM.pier, DOM.desktop.s2Scene, DOM.desktop.s2Mid, DOM.desktop.s2Near];
+      }
+      if (groupIdx === 2) {
+        return isMob ? [DOM.doorL, DOM.doorR, DOM.mobile[2]] : [DOM.doorL, DOM.doorR, DOM.desktop.s3Scene, DOM.desktop.s3Mid, DOM.desktop.s3Near];
+      }
+      if (groupIdx === 3) {
+        return isMob ? [DOM.mobile[3]] : [DOM.desktop.s4Scene, DOM.desktop.s4Mid, DOM.desktop.s4Near];
+      }
+      if (groupIdx === 4) {
+        return isMob ? [DOM.mobile[4]] : [DOM.desktop.s5Scene, DOM.desktop.s5Mid, DOM.desktop.s5Near];
+      }
+      return [];
+    }
+
+    function ensureStageAssetsForProgress(p, forceModeCheck) {
+      var isMob = cachedIsMobile;
+      if (forceModeCheck && stagePreloadMode !== isMob) {
+        stagePreloadMask = 0;
+        stagePreloadMode = isMob;
+        sequentialPreloadStarted = false;
+      } else if (stagePreloadMode === null) {
+        stagePreloadMode = isMob;
+      }
+      var promises = [];
+      var bands = [
+        [0, 1, p >= 0],
+        [1, 2, p >= 0.02],
+        [2, 4, p >= 0.22],
+        [3, 8, p >= 0.45],
+        [4, 16, p >= 0.68]
+      ];
+      for (var b = 0; b < bands.length; b++) {
+        var idx = bands[b][0];
+        var bit = bands[b][1];
+        if (bands[b][2] && (stagePreloadMask & bit) === 0) {
+          stagePreloadMask |= bit;
+          var els = getStageGroupElements(idx, isMob);
+          for (var j = 0; j < els.length; j++) {
+            promises.push(hydrateImg(els[j], (idx === 0 && j < 2) ? "high" : null));
+          }
+        }
+      }
+      return promises;
+    }
+
+    function startSequentialStagePreload() {
+      if (sequentialPreloadStarted || sequentialPreloadRunning) return;
+      sequentialPreloadStarted = true;
+      var runSeq = function () {
+        if (sequentialPreloadRunning) return;
+        sequentialPreloadRunning = true;
+        var modeAtStart = cachedIsMobile;
+        var groupIdx = 1;
+        var nextGroup = function () {
+          if (groupIdx > 4 || cachedIsMobile !== modeAtStart) {
+            sequentialPreloadRunning = false;
+            return;
+          }
+          var bit = 1 << groupIdx;
+          stagePreloadMask |= bit;
+          var els = getStageGroupElements(groupIdx, modeAtStart);
+          var ps = [];
+          for (var i = 0; i < els.length; i++) {
+            ps.push(hydrateImg(els[i]));
+          }
+          groupIdx++;
+          Promise.all(ps).then(function () {
+            if ("requestIdleCallback" in window) {
+              requestIdleCallback(nextGroup, { timeout: 600 });
+            } else {
+              setTimeout(nextGroup, 80);
+            }
+          });
+        };
+        nextGroup();
+      };
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(runSeq, { timeout: 1200 });
+      } else {
+        setTimeout(runSeq, 250);
+      }
+    }
+
     /* Elastic Framing: Full-Screen 9:16 Portrait on Mobile (<=767px), Crisp 16:9 on Desktop */
     function fitStage169() {
-      var box = document.getElementById("stage-169");
+      var box = DOM.stage || document.getElementById("stage-169");
       if (!box) return;
       var vw = window.innerWidth;
       var vh = window.innerHeight;
-      if (vw <= 767) {
+      cachedIsMobile = vw <= 767;
+      if (DOM.track) {
+        cachedMaxScroll = Math.max(1, DOM.track.offsetHeight - vh);
+      }
+      if (cachedIsMobile) {
         box.style.width = "100vw";
         box.style.height = "100dvh";
         return;
@@ -2244,37 +2279,37 @@
     }
 
     function jumpToProgress(pTarget) {
-      var track = document.getElementById("scroll-track");
-      if (!track) return;
-      var maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      window.scrollTo({ top: clamp01(pTarget) * maxScroll, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      var clamped = clamp01(pTarget);
+      ensureStageAssetsForProgress(clamped);
+      var maxScroll = cachedMaxScroll > 0 ? cachedMaxScroll : Math.max(1, ((DOM.track && DOM.track.offsetHeight) || 1) - window.innerHeight);
+      window.scrollTo({ top: clamped * maxScroll, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      scheduleTick();
     }
 
     function readScrollP() {
       if (qaFixedP !== null) return qaFixedP;
-      var track = document.getElementById("scroll-track");
-      if (!track) return 0;
-      var maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      return clamp01(window.scrollY / maxScroll);
+      return clamp01(window.scrollY / Math.max(1, cachedMaxScroll));
     }
 
     /* Reversible 2.5D Multi-Plane Renderer at Strict 1:1..1.03x Native Sharpness */
     function applyParallaxFrame(p, px, py) {
-      var s1 = document.getElementById("scene-1");
-      var s2 = document.getElementById("scene-2");
-      var s3 = document.getElementById("scene-3");
-      var s4 = document.getElementById("scene-4");
-      var s5 = document.getElementById("scene-5");
-      var pier = document.getElementById("wipe-pier-layer");
-      var doors = document.getElementById("wipe-doors-layer");
-      var doorL = document.getElementById("door-left-img");
-      var doorR = document.getElementById("door-right-img");
+      var s1 = DOM.s1;
+      var s2 = DOM.s2;
+      var s3 = DOM.s3;
+      var s4 = DOM.s4;
+      var s5 = DOM.s5;
+      var pier = DOM.pier;
+      var doors = DOM.doors;
+      var doorL = DOM.doorL;
+      var doorR = DOM.doorR;
 
       var showS1 = p < 0.24;
       var showS2 = p >= 0.17 && p < 0.425;
       var showS3 = p >= 0.425 && p < 0.68;
       var showS4 = p >= 0.61 && p < 0.855;
       var showS5 = p >= 0.855;
+
+      ensureStageAssetsForProgress(p);
 
       s1.classList.toggle("is-active", showS1);
       s2.classList.toggle("is-active", showS2);
@@ -2323,81 +2358,85 @@
 
       var motionScale = prefersReducedMotion ? 0 : 1;
 
-      if (showS1) {
-        var t1 = rangeProgress(p, 0.0, 0.23) * motionScale;
-        document.getElementById("img-s1-scene").style.transform =
-          "translate3d(" + (-px * 5).toFixed(1) + "px, " + (t1 * 12 - py * 3).toFixed(1) + "px, 0) scale(" + (1.01 + t1 * 0.015).toFixed(4) + ")";
-        var titleEl = document.getElementById("cover-title-layer");
+      if (showS1 && DOM.titleEl) {
+        var t1Title = rangeProgress(p, 0.0, 0.23) * motionScale;
         var titleFade = clamp01(1 - rangeProgress(p, 0.01, 0.14));
-        titleEl.style.opacity = titleFade.toFixed(3);
-        titleEl.style.transform =
-          "translate3d(" + (px * 3).toFixed(1) + "px, " + (-t1 * 54 + py * 2).toFixed(1) + "px, 0)";
-        document.getElementById("img-s1-mid").style.transform =
-          "translate3d(" + (px * 12).toFixed(1) + "px, " + (t1 * 20 + py * 5).toFixed(1) + "px, 0) scale(" + (1.00 + t1 * 0.025).toFixed(4) + ")";
-        document.getElementById("img-s1-near").style.transform =
-          "translate3d(" + (px * 22).toFixed(1) + "px, " + (-t1 * 36 + py * 10).toFixed(1) + "px, 0) scale(" + (1.01 + t1 * 0.032).toFixed(4) + ")";
+        DOM.titleEl.style.opacity = titleFade.toFixed(3);
+        DOM.titleEl.style.transform =
+          "translate3d(" + (px * 3).toFixed(1) + "px, " + (-t1Title * 54 + py * 2).toFixed(1) + "px, 0)";
       }
 
-      if (showS2) {
-        var t2 = rangeProgress(p, 0.18, 0.43) * motionScale;
-        document.getElementById("img-s2-scene").style.transform =
-          "translate3d(" + ((0.5 - t2) * 14 - px * 5).toFixed(1) + "px, " + (-py * 3).toFixed(1) + "px, 0) scale(1.02)";
-        document.getElementById("img-s2-mid").style.transform =
-          "translate3d(" + (t2 * 20 + px * 12).toFixed(1) + "px, " + (t2 * 13 + py * 6).toFixed(1) + "px, 0) scale(" + (1.00 + t2 * 0.02).toFixed(4) + ")";
-        document.getElementById("img-s2-near").style.transform =
-          "translate3d(" + (-t2 * 42 + px * 22).toFixed(1) + "px, " + (py * 9).toFixed(1) + "px, 0) scale(" + (1.01 + t2 * 0.028).toFixed(4) + ")";
-      }
-
-      if (showS3) {
-        var t3 = rangeProgress(p, 0.42, 0.66) * motionScale;
-        document.getElementById("img-s3-scene").style.transform =
-          "translate3d(" + (-px * 5).toFixed(1) + "px, " + ((0.5 - t3) * 12 - py * 3).toFixed(1) + "px, 0) scale(1.02)";
-        document.getElementById("img-s3-mid").style.transform =
-          "translate3d(" + (t3 * 18 + px * 12).toFixed(1) + "px, " + (t3 * 12 + py * 5).toFixed(1) + "px, 0) scale(" + (1.00 + t3 * 0.02).toFixed(4) + ")";
-        document.getElementById("img-s3-near").style.transform =
-          "translate3d(" + (t3 * 18 + px * 22).toFixed(1) + "px, " + (-t3 * 28 + py * 10).toFixed(1) + "px, 0) scale(" + (1.01 + t3 * 0.03).toFixed(4) + ")";
-      }
-
-      if (showS4) {
-        var t4 = rangeProgress(p, 0.62, 0.86) * motionScale;
-        document.getElementById("img-s4-scene").style.transform =
-          "translate3d(" + ((t4 - 0.5) * 14 - px * 5).toFixed(1) + "px, " + (-py * 3).toFixed(1) + "px, 0) scale(1.02)";
-        document.getElementById("img-s4-mid").style.transform =
-          "translate3d(" + (-t4 * 22 + px * 12).toFixed(1) + "px, " + (t4 * 12 + py * 5).toFixed(1) + "px, 0) scale(" + (1.00 + t4 * 0.02).toFixed(4) + ")";
-        document.getElementById("img-s4-near").style.transform =
-          "translate3d(" + (t4 * 34 + px * 21).toFixed(1) + "px, " + (py * 9).toFixed(1) + "px, 0) scale(" + (1.01 + t4 * 0.025).toFixed(4) + ")";
-      }
-
-      if (showS5) {
-        var t5 = rangeProgress(p, 0.85, 1.0) * motionScale;
-        document.getElementById("img-s5-scene").style.transform =
-          "translate3d(" + (-px * 4).toFixed(1) + "px, " + (-py * 3).toFixed(1) + "px, 0) scale(1.015)";
-        document.getElementById("img-s5-mid").style.transform =
-          "translate3d(" + ((1 - t5) * 20 + px * 11).toFixed(1) + "px, " + ((1 - t5) * 14 + py * 5).toFixed(1) + "px, 0) scale(1.01)";
-        document.getElementById("img-s5-near").style.transform =
-          "translate3d(" + ((1 - t5) * 32 + px * 20).toFixed(1) + "px, " + (py * 8).toFixed(1) + "px, 0) scale(1.015)";
-      }
-
-      /* Gentle 1:1 Sharpness Parallax for Dedicated 9:16 Mobile Full-Screen Plates */
-      if (window.innerWidth <= 767) {
-        var cue = document.getElementById("mobile-scroll-cue");
-        if (cue) {
-          var cueOp = clamp01(1 - rangeProgress(p, 0.01, 0.09));
-          cue.style.opacity = cueOp.toFixed(3);
-          cue.style.pointerEvents = cueOp > 0.2 ? "auto" : "none";
-          cue.style.visibility = cueOp > 0.02 ? "visible" : "hidden";
+      if (!cachedIsMobile) {
+        var dk = DOM.desktop;
+        if (showS1) {
+          var t1 = rangeProgress(p, 0.0, 0.23) * motionScale;
+          dk.s1Scene.style.transform =
+            "translate3d(" + (-px * 5).toFixed(1) + "px, " + (t1 * 12 - py * 3).toFixed(1) + "px, 0) scale(" + (1.01 + t1 * 0.015).toFixed(4) + ")";
+          dk.s1Mid.style.transform =
+            "translate3d(" + (px * 12).toFixed(1) + "px, " + (t1 * 20 + py * 5).toFixed(1) + "px, 0) scale(" + (1.00 + t1 * 0.025).toFixed(4) + ")";
+          dk.s1Near.style.transform =
+            "translate3d(" + (px * 22).toFixed(1) + "px, " + (-t1 * 36 + py * 10).toFixed(1) + "px, 0) scale(" + (1.01 + t1 * 0.032).toFixed(4) + ")";
         }
-        var mPairs = [
-          ["img-s1-mobile", showS1, rangeProgress(p, 0.0, 0.23) * motionScale],
-          ["img-s2-mobile", showS2, rangeProgress(p, 0.18, 0.43) * motionScale],
-          ["img-s3-mobile", showS3, rangeProgress(p, 0.42, 0.66) * motionScale],
-          ["img-s4-mobile", showS4, rangeProgress(p, 0.62, 0.86) * motionScale],
-          ["img-s5-mobile", showS5, rangeProgress(p, 0.85, 1.0) * motionScale]
+
+        if (showS2) {
+          var t2 = rangeProgress(p, 0.18, 0.43) * motionScale;
+          dk.s2Scene.style.transform =
+            "translate3d(" + ((0.5 - t2) * 14 - px * 5).toFixed(1) + "px, " + (-py * 3).toFixed(1) + "px, 0) scale(1.02)";
+          dk.s2Mid.style.transform =
+            "translate3d(" + (t2 * 20 + px * 12).toFixed(1) + "px, " + (t2 * 13 + py * 6).toFixed(1) + "px, 0) scale(" + (1.00 + t2 * 0.02).toFixed(4) + ")";
+          dk.s2Near.style.transform =
+            "translate3d(" + (-t2 * 42 + px * 22).toFixed(1) + "px, " + (py * 9).toFixed(1) + "px, 0) scale(" + (1.01 + t2 * 0.028).toFixed(4) + ")";
+        }
+
+        if (showS3) {
+          var t3 = rangeProgress(p, 0.42, 0.66) * motionScale;
+          dk.s3Scene.style.transform =
+            "translate3d(" + (-px * 5).toFixed(1) + "px, " + ((0.5 - t3) * 12 - py * 3).toFixed(1) + "px, 0) scale(1.02)";
+          dk.s3Mid.style.transform =
+            "translate3d(" + (t3 * 18 + px * 12).toFixed(1) + "px, " + (t3 * 12 + py * 5).toFixed(1) + "px, 0) scale(" + (1.00 + t3 * 0.02).toFixed(4) + ")";
+          dk.s3Near.style.transform =
+            "translate3d(" + (t3 * 18 + px * 22).toFixed(1) + "px, " + (-t3 * 28 + py * 10).toFixed(1) + "px, 0) scale(" + (1.01 + t3 * 0.03).toFixed(4) + ")";
+        }
+
+        if (showS4) {
+          var t4 = rangeProgress(p, 0.62, 0.86) * motionScale;
+          dk.s4Scene.style.transform =
+            "translate3d(" + ((t4 - 0.5) * 14 - px * 5).toFixed(1) + "px, " + (-py * 3).toFixed(1) + "px, 0) scale(1.02)";
+          dk.s4Mid.style.transform =
+            "translate3d(" + (-t4 * 22 + px * 12).toFixed(1) + "px, " + (t4 * 12 + py * 5).toFixed(1) + "px, 0) scale(" + (1.00 + t4 * 0.02).toFixed(4) + ")";
+          dk.s4Near.style.transform =
+            "translate3d(" + (t4 * 34 + px * 21).toFixed(1) + "px, " + (py * 9).toFixed(1) + "px, 0) scale(" + (1.01 + t4 * 0.025).toFixed(4) + ")";
+        }
+
+        if (showS5) {
+          var t5 = rangeProgress(p, 0.85, 1.0) * motionScale;
+          dk.s5Scene.style.transform =
+            "translate3d(" + (-px * 4).toFixed(1) + "px, " + (-py * 3).toFixed(1) + "px, 0) scale(1.015)";
+          dk.s5Mid.style.transform =
+            "translate3d(" + ((1 - t5) * 20 + px * 11).toFixed(1) + "px, " + ((1 - t5) * 14 + py * 5).toFixed(1) + "px, 0) scale(1.01)";
+          dk.s5Near.style.transform =
+            "translate3d(" + ((1 - t5) * 32 + px * 20).toFixed(1) + "px, " + (py * 8).toFixed(1) + "px, 0) scale(1.015)";
+        }
+      } else {
+        /* Gentle 1:1 Sharpness Parallax for Dedicated 9:16 Mobile Full-Screen Plates */
+        if (DOM.cue) {
+          var cueOp = clamp01(1 - rangeProgress(p, 0.01, 0.09));
+          DOM.cue.style.opacity = cueOp.toFixed(3);
+          DOM.cue.style.pointerEvents = cueOp > 0.2 ? "auto" : "none";
+          DOM.cue.style.visibility = cueOp > 0.02 ? "visible" : "hidden";
+        }
+        var mVis = [showS1, showS2, showS3, showS4, showS5];
+        var mProg = [
+          rangeProgress(p, 0.0, 0.23) * motionScale,
+          rangeProgress(p, 0.18, 0.43) * motionScale,
+          rangeProgress(p, 0.42, 0.66) * motionScale,
+          rangeProgress(p, 0.62, 0.86) * motionScale,
+          rangeProgress(p, 0.85, 1.0) * motionScale
         ];
-        for (var m = 0; m < mPairs.length; m++) {
-          var mEl = document.getElementById(mPairs[m][0]);
-          if (mEl && mPairs[m][1]) {
-            var mt = mPairs[m][2];
+        for (var m = 0; m < DOM.mobile.length; m++) {
+          var mEl = DOM.mobile[m];
+          if (mEl && mVis[m]) {
+            var mt = mProg[m];
             mEl.style.transform = "translate3d(0, " + ((0.5 - mt) * 14).toFixed(1) + "px, 0) scale(" + (1.008 + mt * 0.02).toFixed(4) + ")";
           }
         }
@@ -2409,14 +2448,14 @@
       updateBeatState("beat-5", p, 0.885, 0.91, 1.01, 1.05);
 
       var activeIdx = p < 0.21 ? 0 : (p < 0.43 ? 1 : (p < 0.65 ? 2 : (p < 0.86 ? 3 : 4)));
-      var dots = document.querySelectorAll("#chapter-rail .rail-dot");
+      var dots = DOM.dots;
       for (var d = 0; d < dots.length; d++) {
         dots[d].classList.toggle("active", d === activeIdx);
       }
     }
 
     function updateBeatState(id, p, inStart, inFull, outStart, outEnd) {
-      var el = document.getElementById(id);
+      var el = DOM.beats && DOM.beats[id];
       if (!el) return;
       var op = 0;
       if (p >= inStart && p < inFull) op = rangeProgress(p, inStart, inFull);
@@ -2436,20 +2475,38 @@
       }
     }
 
+    function scheduleTick() {
+      if (!rafId && !qaScreenshotMode) {
+        rafId = requestAnimationFrame(tickLoop);
+      }
+    }
+
     function tickLoop() {
+      rafId = 0;
       targetP = readScrollP();
+      var settled = true;
       if (qaScreenshotMode || prefersReducedMotion || qaFixedP !== null) {
         smoothP = targetP;
         smoothPtrX = 0;
         smoothPtrY = 0;
       } else {
         smoothP += (targetP - smoothP) * 0.14;
-        if (Math.abs(targetP - smoothP) < 0.00015) smoothP = targetP;
         smoothPtrX += (pointerX - smoothPtrX) * 0.09;
         smoothPtrY += (pointerY - smoothPtrY) * 0.09;
+        if (Math.abs(targetP - smoothP) > 0.00015 ||
+            Math.abs(pointerX - smoothPtrX) > 0.001 ||
+            Math.abs(pointerY - smoothPtrY) > 0.001) {
+          settled = false;
+        } else {
+          smoothP = targetP;
+          smoothPtrX = pointerX;
+          smoothPtrY = pointerY;
+        }
       }
       applyParallaxFrame(smoothP, smoothPtrX, smoothPtrY);
-      if (!qaScreenshotMode) requestAnimationFrame(tickLoop);
+      if (!settled && !qaScreenshotMode) {
+        rafId = requestAnimationFrame(tickLoop);
+      }
     }
 
     function showDialogSafe(id) {
@@ -2473,9 +2530,27 @@
       }
     }
 
+    function getBomTotalCartons() {
+      var total = 0;
+      for (var k in bomState) {
+        if (Object.prototype.hasOwnProperty.call(bomState, k)) total += (bomState[k] || 0);
+      }
+      return total;
+    }
+
     function openCatalogDialog(tab, catFilter) {
-      setCatalogTab(tab || "capsules");
-      if (catFilter) filterSkus(catFilter);
+      var targetTab = tab || "capsules";
+      if (catFilter) {
+        currentSkuCat = catFilter;
+        var btns = document.querySelectorAll("#sku-cat-pills .cat-pill");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-cat") === catFilter);
+        }
+        if (skuTableRendered) renderSkuTable();
+      }
+      setCatalogTab(targetTab);
+      var badge = document.getElementById("dlg-bom-badge");
+      if (badge) badge.textContent = getBomTotalCartons() + " Ctns";
       showDialogSafe("dlg-catalog");
     }
 
@@ -2485,7 +2560,11 @@
     }
 
     function openCompanyDialog() {
-      renderQcSteps();
+      hydrateContainerImgs(document.getElementById("dlg-company"));
+      if (!qcStepsRendered) {
+        renderQcSteps();
+        qcStepsRendered = true;
+      }
       showDialogSafe("dlg-company");
     }
 
@@ -2507,6 +2586,13 @@
         if (b) b.classList.toggle("active", tabs[i] === tab);
         if (v) v.classList.toggle("is-hidden", tabs[i] !== tab);
       }
+      if (tab === "capsules" && !catalogCapsulesRendered) {
+        renderFlagshipMatrix();
+      } else if (tab === "skus" && !skuTableRendered) {
+        renderSkuTable();
+      } else if (tab === "craft") {
+        hydrateContainerImgs(document.getElementById("cview-craft"));
+      }
     }
 
     function showToast(msg) {
@@ -2520,23 +2606,9 @@
       }, 2500);
     }
 
-    function initEnglishCopy() {
-      document.documentElement.lang = "en";
-      renderFlagshipMatrix();
-      renderSkuTable();
-      renderQcSteps();
-      renderBomSummary();
-    }
-
     function switchProdTab(cardIdx, tabIdx) {
       prodTabState[cardIdx] = tabIdx;
       renderFlagshipMatrix();
-    }
-
-    function getCurrentSlotSrc(slotId, fallbackSrc) {
-      var existing = document.querySelector('img[data-slot="' + slotId + '"]');
-      if (existing && existing.getAttribute("src")) return existing.getAttribute("src");
-      return fallbackSrc;
     }
 
     function renderFlagshipMatrix() {
@@ -2549,9 +2621,8 @@
         var tIdx = prodTabState[i] || 0;
         var tabs = c.tabsEn;
         var rows = c.panelsEn[tIdx];
-        var src = getCurrentSlotSrc(c.slot, c.img);
         html += '<article class="prod-card">';
-        html += '  <div class="prod-img-box"><img data-slot="' + c.slot + '" src="' + src + '" alt="' + c.sku + '" />';
+        html += '  <div class="prod-img-box"><img data-slot="' + c.slot + '" src="' + c.img + '" width="1152" height="864" loading="lazy" decoding="async" alt="' + c.sku + '" />';
         html += '    <div class="prod-badges tabular"><span class="p-badge-dark">' + c.sku + '</span><span class="p-badge-light">' + c.packEn + '</span></div>';
         html += '  </div>';
         html += '  <div class="prod-body">';
@@ -2575,6 +2646,7 @@
         html += '</article>';
       }
       wrap.innerHTML = html;
+      catalogCapsulesRendered = true;
     }
 
     function filterSkus(cat) {
@@ -2626,6 +2698,7 @@
         html = '<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--ink-muted);">' + 'No matching hardware SKUs found.' + '</td></tr>';
       }
       tbody.innerHTML = html;
+      skuTableRendered = true;
       if (countEl) {
         countEl.textContent = ("Showing " + matched.length + " of 24 export SKUs");
       }
@@ -2655,7 +2728,7 @@
       var next = (bomState[sku] || 0) + delta;
       if (next <= 0) delete bomState[sku];
       else bomState[sku] = next;
-      renderSkuTable();
+      if (skuTableRendered) renderSkuTable();
       renderBomSummary();
     }
 
@@ -2681,14 +2754,14 @@
         bomState = { "SZ12-AD01": 150, "SZ12-AD02": 140, "SZ12-AD04": 90, "SZ12-HD07": 140, "SZ12-HD08": 120, "SZ12-HD09": 80, "SZ12-SK13": 140, "SZ12-SK14": 100, "SZ12-OC19": 90, "SZ12-OC20": 70 };
         setContainerMode("40hq");
       }
-      renderSkuTable();
+      if (skuTableRendered) renderSkuTable();
       renderBomSummary();
       showToast("Loaded hardware container preset");
     }
 
     function clearBom() {
       bomState = {};
-      renderSkuTable();
+      if (skuTableRendered) renderSkuTable();
       renderBomSummary();
       showToast("Cleared BOM");
     }
@@ -2851,90 +2924,32 @@
       } catch (e) {}
     }
 
-    function warmDecodeOffscreenLayers() {
-      var imgs = document.querySelectorAll(".plane-img, .door-panel");
-      for (var i = 0; i < imgs.length; i++) {
-        if (imgs[i].decode) imgs[i].decode().catch(function () {});
+    window.addEventListener("scroll", scheduleTick, { passive: true });
+
+    window.addEventListener("resize", function () {
+      fitStage169();
+      var prevMode = stagePreloadMode;
+      var resizePromises = ensureStageAssetsForProgress(smoothP, true);
+      applyParallaxFrame(smoothP, smoothPtrX, smoothPtrY);
+      if (prevMode !== cachedIsMobile && !qaScreenshotMode) {
+        Promise.all(resizePromises).then(function () {
+          startSequentialStagePreload();
+        });
       }
-    }
-
-    /* DEV-ONLY-JS-START */
-    var defaultSlotMap = {};
-
-    function initDevDrawer() {
-      var imgs = document.querySelectorAll("img[data-slot]");
-      for (var i = 0; i < imgs.length; i++) {
-        var s = imgs[i].getAttribute("data-slot");
-        if (!defaultSlotMap[s]) defaultSlotMap[s] = imgs[i].getAttribute("src");
-        try {
-          var saved = localStorage.getItem("sasupply_sz12_p_" + s);
-          if (saved) imgs[i].setAttribute("src", saved);
-        } catch (e) {}
-      }
-      var wrap = document.getElementById("dev-drawer-slots");
-      if (wrap) {
-        var keys = Object.keys(defaultSlotMap);
-        var html = "";
-        for (var k = 0; k < keys.length; k++) {
-          var sid = keys[k];
-          html += '<div class="dev-slot"><strong>' + sid + '</strong><input type="file" accept="image/*" onchange="handleSlotUpload(\'' + sid + '\', this)" /></div>';
-        }
-        wrap.innerHTML = html;
-      }
-      document.addEventListener("keydown", function (e) {
-        if (e.shiftKey && (e.key === "D" || e.key === "d")) {
-          var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
-          if (tag === "input" || tag === "textarea" || tag === "select") return;
-          e.preventDefault();
-          toggleDevDrawer();
-        }
-      });
-    }
-
-    function toggleDevDrawer() {
-      var d = document.getElementById("dev-asset-drawer");
-      if (d) d.classList.toggle("open");
-    }
-
-    function handleSlotUpload(slotId, inputEl) {
-      if (!inputEl.files || !inputEl.files[0]) return;
-      var reader = new FileReader();
-      reader.onload = function (ev) {
-        var url = ev.target.result;
-        var list = document.querySelectorAll('img[data-slot="' + slotId + '"]');
-        for (var i = 0; i < list.length; i++) list[i].setAttribute("src", url);
-        try { localStorage.setItem("sasupply_sz12_p_" + slotId, url); } catch (e) {}
-        showToast("Updated layer/slot: " + slotId);
-      };
-      reader.readAsDataURL(inputEl.files[0]);
-    }
-
-    function resetAllSlots() {
-      for (var sid in defaultSlotMap) {
-        if (!Object.prototype.hasOwnProperty.call(defaultSlotMap, sid)) continue;
-        var list = document.querySelectorAll('img[data-slot="' + sid + '"]');
-        for (var i = 0; i < list.length; i++) list[i].setAttribute("src", defaultSlotMap[sid]);
-        try { localStorage.removeItem("sasupply_sz12_p_" + sid); } catch (e) {}
-      }
-      showToast("Restored all default layers");
-    }
-    /* DEV-ONLY-JS-END */
-
-    window.addEventListener("resize", fitStage169);
+      scheduleTick();
+    }, { passive: true });
 
     if (hasFinePointer) {
       window.addEventListener("mousemove", function (e) {
         pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
         pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      });
+        scheduleTick();
+      }, { passive: true });
     }
 
     window.addEventListener("DOMContentLoaded", function () {
+      cacheDom();
       fitStage169();
-      renderFlagshipMatrix();
-      renderSkuTable();
-      renderQcSteps();
-      renderBomSummary();
 
       var dlgs = document.querySelectorAll("dialog.b2b-dialog");
       for (var i = 0; i < dlgs.length; i++) {
@@ -2943,23 +2958,23 @@
         });
       }
 
-      /* DEV-ONLY-INIT-START */
-      initDevDrawer();
-      /* DEV-ONLY-INIT-END */
-
       targetP = readScrollP();
       smoothP = targetP;
+      var initialPromises = ensureStageAssetsForProgress(smoothP, true);
       applyParallaxFrame(smoothP, 0, 0);
 
       if (qaScreenshotMode) {
-        requestAnimationFrame(function () {
+        Promise.all(initialPromises).then(function () {
           requestAnimationFrame(function () {
-            document.body.id = "screenshot-ready";
+            requestAnimationFrame(function () {
+              document.body.id = "screenshot-ready";
+            });
           });
         });
       } else {
-        setTimeout(warmDecodeOffscreenLayers, 120);
-        requestAnimationFrame(tickLoop);
+        Promise.all(initialPromises).then(function () {
+          startSequentialStagePreload();
+        });
       }
     });
   </script>

@@ -429,34 +429,47 @@
       border-color: var(--accent-copper-hover);
     }
 
-    .lang-pill {
+    .finale-contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--ink-ivory-soft);
+    }
+
+    .finale-contact-label {
+      font-weight: 700;
+      color: var(--ink-ivory);
+      margin-right: 2px;
+    }
+
+    .finale-contact-link {
       display: inline-flex;
       align-items: center;
-      background-color: rgba(15, 25, 36, 0.86);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(248, 245, 239, 0.22);
+      gap: 6px;
+      padding: 7px 13px;
       border-radius: 999px;
-      padding: 2px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-ivory-soft);
-      font-size: 11.5px;
+      background-color: rgba(248, 245, 239, 0.14);
+      border: 1px solid rgba(248, 245, 239, 0.34);
+      color: var(--ink-ivory);
+      font-size: 13px;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
       cursor: pointer;
-      white-space: nowrap;
-      line-height: 1.2;
+      touch-action: manipulation;
     }
 
-    .lang-btn.active {
-      background-color: var(--bg-paper);
-      color: var(--ink-dark);
+    .finale-contact-link:hover,
+    .finale-contact-link:focus-visible {
+      background-color: var(--accent-copper);
+      border-color: var(--accent-copper);
+      color: var(--ink-ivory);
+      transform: translateY(-1px);
+      outline: none;
     }
 
     #chapter-rail {
@@ -1151,12 +1164,70 @@
       transform: translateY(0);
     }
 
+    /* Dev-Only Shift+D Asset Drawer (Stripped in Production Zip) */
+    .dev-only.asset-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 390px;
+      max-width: 92vw;
+      height: 100dvh;
+      background-color: #0E1924;
+      color: var(--ink-ivory);
+      z-index: 300;
+      box-shadow: -8px 0 28px rgba(4, 10, 16, 0.5);
+      transition: right 0.24s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dev-only.asset-drawer.open {
+      right: 0;
+    }
+
+    .dev-head {
+      padding: 14px 16px;
+      background-color: #081018;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(248, 245, 239, 0.12);
+    }
+
+    .dev-list {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: grid;
+      gap: 10px;
+    }
+
+    .dev-slot {
+      background-color: rgba(248, 245, 239, 0.06);
+      border: 1px solid rgba(248, 245, 239, 0.12);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+    }
+
+    .dev-slot input[type="file"] {
+      margin-top: 5px;
+      width: 100%;
+      font-size: 11px;
+    }
+
+    .plane-mobile-full {
+      display: none;
+      z-index: 12;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    #mobile-scroll-cue {
+      display: none;
+    }
+
     @media (max-width: 920px) {
-      .chapter-beat {
-        max-width: 88vw;
-        left: 6vw !important;
-        right: 6vw !important;
-      }
       .matrix-grid,
       .craft-grid,
       .bom-layout,
@@ -1167,6 +1238,303 @@
       }
       .bom-kpis {
         grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 920px) and (min-width: 768px) {
+      .chapter-beat {
+        max-width: 84vw;
+        left: 8vw !important;
+        right: 8vw !important;
+      }
+    }
+
+    /* =====================================================================
+       V3.2 MANDATORY MOBILE WEB UI, TYPOGRAPHY & 9:16 FULL-SCREEN OPTIMIZATION
+       ===================================================================== */
+    @media (max-width: 767px) {
+      #scroll-track {
+        height: 580vh;
+      }
+
+      #stage-169 {
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        transform: none !important;
+        box-shadow: none;
+      }
+
+      /* Switch to dedicated 9:16 native portrait full-screen plates on mobile */
+      .scene-stack .z-scene,
+      .scene-stack .z-mid,
+      .scene-stack .z-near {
+        display: none !important;
+      }
+
+      .scene-stack .plane-mobile-full {
+        display: block !important;
+      }
+
+      /* Mobile Two-Deck Floating Glass Header respecting notch safe-area */
+      #corner-chrome {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "brand"
+          "actions";
+        align-items: center;
+        gap: 8px;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+      }
+
+      .corner-wordmark {
+        grid-area: brand;
+        justify-self: start;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 8px 12px;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        min-height: 36px;
+      }
+
+      .corner-actions {
+        display: contents;
+      }
+
+      .mobile-action-deck {
+        grid-area: actions;
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+
+      .mobile-action-deck .corner-btn {
+        min-height: 40px;
+        padding: 8px 6px;
+        font-size: 11.5px;
+        line-height: 1.15;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        touch-action: manipulation;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+      }
+
+      .finale-contact-bar {
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .finale-contact-label {
+        width: 100%;
+        font-size: 12.5px;
+      }
+
+      .finale-contact-link {
+        min-height: 40px;
+        padding: 8px 13px;
+        font-size: 12.5px;
+      }
+
+      /* Mobile Cover Title positioned cleanly below two-deck header */
+      #cover-title-layer {
+        left: 14px;
+        right: 14px;
+        top: calc(112px + env(safe-area-inset-top, 0px));
+        z-index: 25;
+      }
+
+      #cover-title-layer::before {
+        inset: -22px 0;
+        background: radial-gradient(closest-side, rgba(15, 25, 36, 0.62) 40%, rgba(15, 25, 36, 0) 100%);
+      }
+
+      .cover-giant-word {
+        font-size: clamp(2.1rem, 9.6vw, 3.15rem);
+        line-height: 1.04;
+        letter-spacing: -0.026em;
+        text-wrap: balance;
+      }
+
+      /* Mobile Beat 1 Bottom Scroll Cue */
+      #mobile-scroll-cue {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        position: fixed;
+        left: 50%;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        z-index: 58;
+        padding: 9px 16px;
+        border-radius: 999px;
+        background-color: rgba(15, 25, 36, 0.84);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(248, 245, 239, 0.24);
+        color: var(--ink-ivory);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        pointer-events: auto;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: opacity 0.18s ease;
+      }
+
+      /* Hide right-edge dot rail on narrow portrait so it never overlaps copy */
+      #chapter-rail {
+        display: none;
+      }
+
+      /* Mobile Editorial Bottom-Sheet Copy Cards (Upper 58-62% open for 9:16 visual) */
+      .chapter-beat {
+        left: 12px !important;
+        right: 12px !important;
+        top: auto !important;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+        max-width: none !important;
+        width: auto !important;
+        padding: 16px 16px 15px !important;
+        border-radius: 16px;
+        background-color: rgba(252, 251, 248, 0.93);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(15, 25, 36, 0.12);
+        box-shadow: 0 14px 36px rgba(15, 25, 36, 0.22);
+      }
+
+      .chapter-beat.veil-light::before {
+        display: none;
+      }
+
+      .chapter-beat.beat-dark-theme {
+        background-color: rgba(15, 25, 36, 0.91);
+        border: 1px solid rgba(248, 245, 239, 0.2);
+        box-shadow: 0 16px 40px rgba(5, 10, 16, 0.45);
+      }
+
+      .beat-h2 {
+        font-size: clamp(1.22rem, 5.1vw, 1.52rem);
+        line-height: 1.22;
+        letter-spacing: -0.018em;
+        margin-bottom: 8px;
+        text-wrap: balance;
+        word-break: keep-all;
+      }
+
+      .beat-p {
+        font-size: 13.5px;
+        line-height: 1.56;
+        margin-bottom: 13px;
+        text-wrap: pretty;
+      }
+
+      .beat-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .beat-actions .btn-stage-primary,
+      .beat-actions .btn-stage-ghost-dark,
+      .beat-actions .btn-stage-ghost-light {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 13px;
+        text-align: center;
+        touch-action: manipulation;
+      }
+
+      /* Mobile Bottom-Sheet Native Dialog Drawers */
+      dialog.b2b-dialog {
+        width: 100vw;
+        max-width: 100vw;
+        height: 92dvh;
+        max-height: 92dvh;
+        margin: auto 0 0 0;
+        border-radius: 20px 20px 0 0;
+      }
+
+      .dlg-header {
+        padding: 14px 14px 12px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .dlg-title-wrap h3 {
+        font-size: 16px;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+
+      .dlg-title-wrap p {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .dlg-body {
+        padding: 14px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .dlg-tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+      }
+
+      .dlg-tab {
+        flex: 0 0 auto;
+        min-height: 40px;
+        font-size: 12.5px;
+        white-space: nowrap;
+      }
+
+      /* Prevent iOS Safari auto-zoom on form focus */
+      dialog.b2b-dialog input,
+      dialog.b2b-dialog select,
+      dialog.b2b-dialog textarea {
+        font-size: 16px !important;
+      }
+
+      .sku-table-wrap,
+      .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .stepper-btn {
+        min-width: 38px;
+        min-height: 38px;
+        touch-action: manipulation;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .corner-wordmark {
+        font-size: 11px;
+        padding: 7px 9px;
+      }
+      .mobile-action-deck .corner-btn {
+        font-size: 11px;
+        padding: 7px 4px;
+      }
+      .beat-p {
+        font-size: 13px;
+        line-height: 1.54;
       }
     }
   </style>
@@ -1180,6 +1548,7 @@
       <!-- Scene 1: Opening Cover - 5-Station Industrial Design Showroom -->
       <section id="scene-1" class="scene-stack is-active" aria-label="Personal Care and Atomization Hardware Cover">
         <img id="img-s1-scene" class="plane-img z-scene" data-slot="s1-scene" src="assets/layers/s1-scene.webp" alt="Sunlit architectural industrial design showroom" />
+        <img id="img-s1-mobile" class="plane-img plane-mobile-full" data-slot="m-s1" src="assets/mobile/m-s1.webp" alt="SZ-12 vertical personal care and atomization showroom cover" />
         <div id="cover-title-layer" class="z-cover-title">
           <h1 class="cover-giant-word" data-i18n="coverWord">CARE HARDWARE</h1>
         </div>
@@ -1190,6 +1559,7 @@
       <!-- Scene 2: Bernoulli Waterless Cold-Air Atomization & Sub-30dB Precision -->
       <section id="scene-2" class="scene-stack" aria-label="Waterless Cold-Air Nebulizer and Spa Vanity Suite">
         <img id="img-s2-scene" class="plane-img z-scene" data-slot="s2-scene" src="assets/layers/s2-scene.webp" alt="Travertine vanity with waterless aroma nebulizer micro-mist and beauty wand" />
+        <img id="img-s2-mobile" class="plane-img plane-mobile-full" data-slot="m-s2" src="assets/mobile/m-s2.webp" alt="Waterless cold-air essential oil nebulizer on sunlit travertine vanity" />
         <img id="img-s2-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s2-mid" src="assets/layers/s2-mid.webp" alt="Rigid white magnetic sample box and anodized aluminum CMF swatch fan" />
         <img id="img-s2-near" class="plane-img z-near" data-slot="s2-near" src="assets/layers/s2-near.webp" alt="Foreground sunlit olive leaves" />
       </section>
@@ -1197,6 +1567,7 @@
       <!-- Scene 3: 110,000 RPM Brushless Hair Tech & 650nm Beauty Devices -->
       <section id="scene-3" class="scene-stack" aria-label="High-Speed Brushless Hair Dryers and Red-Light Skincare Wands">
         <img id="img-s3-scene" class="plane-img z-scene" data-slot="s3-scene" src="assets/layers/s3-scene.webp" alt="Modern micro-cement and loft-window design studio" />
+        <img id="img-s3-mobile" class="plane-img plane-mobile-full" data-slot="m-s3" src="assets/mobile/m-s3.webp" alt="Rose-titanium brushless hair dryer and 650nm red-light EMS skincare wand" />
         <img id="img-s3-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s3-mid" src="assets/layers/s3-mid.webp" alt="Rose-titanium and slate-navy brushless hair dryers and 650nm beauty wand" />
         <img id="img-s3-near" class="plane-img z-near" data-slot="s3-near" src="assets/layers/s3-near.webp" alt="Foreground indoor architectural greenery" />
       </section>
@@ -1204,6 +1575,7 @@
       <!-- Scene 4: SZ-12 Shenzhen 24-Hour Powered Burn-In Aging & ESD QC Floor -->
       <section id="scene-4" class="scene-stack" aria-label="24-Hour Powered Burn-In Aging Rack and ESD Final Inspection">
         <img id="img-s4-scene" class="plane-img z-scene" data-slot="s4-scene" src="assets/layers/s4-scene.webp" alt="SZ-12 Shenzhen 24-hour powered burn-in aging rack and ESD QC engineer" />
+        <img id="img-s4-mobile" class="plane-img plane-mobile-full" data-slot="m-s4" src="assets/mobile/m-s4.webp" alt="Shenzhen ESD cleanroom 24-hour powered burn-in aging rack and QC engineer" />
         <img id="img-s4-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s4-mid" src="assets/layers/s4-mid.webp" alt="ESD table corner with open molded-tray white OEM sample boxes" />
         <img id="img-s4-near" class="plane-img z-near" data-slot="s4-near" src="assets/layers/s4-near.webp" alt="Foreground anodized aluminum aging rack frame" />
       </section>
@@ -1211,6 +1583,7 @@
       <!-- Scene 5: Finale - UN38.3 Certified Export & Jiaozhou JZ-13 Consolidation Hub -->
       <section id="scene-5" class="scene-stack" aria-label="UN38.3 Export Palletizing and Container BOM Finale">
         <img id="img-s5-scene" class="plane-img z-scene" data-slot="s5-scene" src="assets/layers/s5-scene.webp" alt="Export consolidation bay with stretch-wrapped plain kraft pallets" />
+        <img id="img-s5-mobile" class="plane-img plane-mobile-full" data-slot="m-s5" src="assets/mobile/m-s5.webp" alt="Executive slate-graphite personal care export hardware and rigid gift box" />
         <img id="img-s5-mid" class="plane-img plane-mid-bottom z-mid" data-slot="s5-mid" src="assets/layers/s5-mid.webp" alt="Walnut sample desk with rigid box, anodized CMF plates and kraft carton" />
         <img id="img-s5-near" class="plane-img z-near" data-slot="s5-near" src="assets/layers/s5-near.webp" alt="Foreground stretch-wrapped plain kraft cartons on wooden pallet" />
       </section>
@@ -1258,30 +1631,36 @@
 
     <!-- Beat 5 Finale -->
     <article id="beat-5" class="chapter-beat beat-dark-theme beat-pos-finale">
-      <h2 class="beat-h2" data-i18n="b5Title">Ship certified hardware ex-Shenzhen or Qingdao.</h2>
-      <p class="beat-p" data-i18n="b5Body">Consolidate trial cartons or full 20GP and 40HQ loads across 24 white-label appliances with complete CE-EMC, FCC, RoHS, and UN38.3 MSDS battery transport files via our JZ-13 hub. Direct desk: Wade Zuo (+86 15376737107 · wade@sasupply.cn).</p>
+      <h2 class="beat-h2">Ship certified hardware ex-Shenzhen or Qingdao.</h2>
+      <p class="beat-p">Consolidate trial cartons or full 20GP and 40HQ loads across 24 white-label appliances with complete CE-EMC, FCC, RoHS, and UN38.3 MSDS battery transport files via our JZ-13 hub.</p>
+      <div class="finale-contact-bar" aria-label="Direct Export Contact">
+        <span class="finale-contact-label">Direct Desk · Wade Zuo:</span>
+        <a href="https://wa.me/8615376737107?text=Hello%20Wade%2C%20I%20am%20interested%20in%20SASUPPLY%20SZ-12%20Personal%20Care%20%26%20Atomization%20OEM%20hardware." target="_blank" rel="noopener noreferrer" class="finale-contact-link">WhatsApp: +86 15376737107</a>
+        <a href="mailto:wade@sasupply.cn?subject=SASUPPLY%20SZ-12%20Personal%20Care%20OEM%20Inquiry" class="finale-contact-link">Email: wade@sasupply.cn</a>
+      </div>
       <div class="beat-actions">
-        <button type="button" class="btn-stage-primary" onclick="openBomDialog()" data-i18n="b5Btn1">Configure Trial / 20GP / 40HQ BOM</button>
-        <button type="button" class="btn-stage-ghost-light" onclick="openCatalogDialog('capsules')" data-i18n="b5Btn2">4 Core Lines &amp; 24 SKUs</button>
-        <button type="button" class="btn-stage-ghost-light" onclick="openCompanyDialog()" data-i18n="b5Btn3">Corporate &amp; JZ-13 Hub</button>
+        <button type="button" class="btn-stage-primary" onclick="openBomDialog()">Configure Trial / 20GP / 40HQ BOM</button>
+        <button type="button" class="btn-stage-ghost-light" onclick="openCatalogDialog('capsules')">4 Core Lines &amp; 24 SKUs</button>
+        <button type="button" class="btn-stage-ghost-light" onclick="openCompanyDialog()">Corporate &amp; JZ-13 Hub</button>
       </div>
     </article>
   </div>
+
+  <!-- Mobile Beat 1 Scroll Cue -->
+  <button type="button" id="mobile-scroll-cue" onclick="jumpToProgress(0.30)" data-i18n="mobileScrollHint">Scroll to explore 5 chapters ↓</button>
 
   <!-- Always-Visible Top Corner Website Title & Action Bar -->
   <header id="corner-chrome">
     <button type="button" class="corner-wordmark" onclick="jumpToProgress(0)" data-i18n="cornerBrand">SASUPPLY · SZ-12 | Personal Care &amp; Atomization OEM</button>
 
     <div class="corner-actions">
-      <button type="button" class="corner-btn" onclick="openCatalogDialog('capsules')" data-i18n="cornerCatalog">4 Core Lines &amp; 24-SKU</button>
-      <button type="button" class="corner-btn corner-btn-copper tabular" onclick="openBomDialog()">
-        <span data-i18n="cornerBom">BOM &amp; RFQ:</span>
-        <span id="corner-bom-count">8 Ctns</span>
-      </button>
-      <button type="button" class="corner-btn" onclick="openCompanyDialog()" data-i18n="cornerCompany">24h Aging &amp; JZ-13</button>
-      <div class="lang-pill" role="group" aria-label="Language Switcher">
-        <button type="button" id="lang-en-btn" class="lang-btn active" onclick="setLang('en')">EN</button>
-        <button type="button" id="lang-zh-btn" class="lang-btn" onclick="setLang('zh')">中文</button>
+      <div class="mobile-action-deck" style="display:contents;">
+        <button type="button" class="corner-btn" onclick="openCatalogDialog('capsules')" data-i18n="cornerCatalog">4 Core Lines &amp; 24-SKU</button>
+        <button type="button" class="corner-btn corner-btn-copper tabular" onclick="openBomDialog()">
+          <span data-i18n="cornerBom">BOM &amp; RFQ:</span>
+          <span id="corner-bom-count">8 Ctns</span>
+        </button>
+        <button type="button" class="corner-btn" onclick="openCompanyDialog()" data-i18n="cornerCompany">24h Aging &amp; JZ-13</button>
       </div>
     </div>
   </header>
@@ -1580,6 +1959,19 @@
 
   <div id="toast-banner" role="status" aria-live="polite"></div>
 
+  <!-- DEV-ONLY-HTML-START -->
+  <aside id="dev-asset-drawer" class="dev-only asset-drawer" aria-label="Developer SZ-12 Layer and Card Drawer">
+    <div class="dev-head">
+      <strong>SZ-12 2.5D Layer Drawer (Shift + D)</strong>
+      <button type="button" onclick="toggleDevDrawer()" style="background:transparent;border:1px solid #678;color:#F8F5EF;padding:4px 9px;border-radius:4px;cursor:pointer;">Close</button>
+    </div>
+    <div id="dev-drawer-slots" class="dev-list"></div>
+    <div style="padding:12px 16px;border-top:1px solid rgba(248,245,239,0.12);">
+      <button type="button" onclick="resetAllSlots()" style="width:100%;padding:8px;background:#B86443;color:#F8F5EF;border:none;border-radius:4px;font-weight:700;cursor:pointer;">Reset All Layers to Default</button>
+    </div>
+  </aside>
+  <!-- DEV-ONLY-HTML-END -->
+
   <script>
     var urlParams = new URLSearchParams(window.location.search);
     var qaScreenshotMode = urlParams.get("screenshot") === "1";
@@ -1588,7 +1980,6 @@
       (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     var hasFinePointer = !prefersReducedMotion && window.matchMedia && window.matchMedia("(pointer: fine)").matches;
 
-    var currentLang = "en";
     var currentSkuCat = "all";
     var currentSkuQuery = "";
     var currentContainerMode = "lcl";
@@ -1611,6 +2002,7 @@
     var I18N = {
       en: {
         coverWord: "CARE HARDWARE",
+        mobileScrollHint: "Scroll to explore 5 chapters ↓",
         cornerBrand: "SASUPPLY · SZ-12 | Personal Care & Atomization OEM",
         cornerCatalog: "4 Core Lines & 24-SKU",
         cornerBom: "BOM & RFQ:",
@@ -1720,118 +2112,6 @@
         footAddr: "Office: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China",
         footHub: "Consolidation Hub: JZ-13 Self-Operated 1,600 m2 Export Warehouse, Jiaozhou, Qingdao (plus Shenzhen FCL direct loading)",
         footDirector: "Sales Director: Wade Zuo"
-      },
-      zh: {
-        coverWord: "个护雾化智造",
-        cornerBrand: "SASUPPLY · SZ-12 | 深圳个护小家电与雾化电子基地",
-        cornerCatalog: "4大硬件线与24款箱规",
-        cornerBom: "装柜BOM询盘:",
-        cornerCompany: "24h老化品控与集拼",
-        b2Title: "纯精油伯努利冷喷零水雾残留",
-        b2Body: "CNC 精雕 6063 阳极氧化铝雾化腔直旋 15ml 至 100ml 标准玻璃精油瓶，免加水免加热低于 28 dB 超静音干雾扩散，内置 UN38.3 认证 5000mAh 动力锂电。",
-        b2Btn1: "查看 4 大白牌主力硬件线",
-        b2Btn2: "雾化机芯与 CMF 表面工艺",
-        b3Title: "十一万转无刷风力与多模态美肤",
-        b3Body: "全线覆盖 110,000 RPM 智能恒温高速无刷吹风机、650nm 红光微电流塑颜仪、316L 微孔压电纳米精华冷喷仪及 IPX7 脉冲冲牙器，具备完整 CE-EMC、FCC 与 RoHS 认证。",
-        b3Btn1: "查看美容仪与冷喷雾化箱规",
-        b3Btn2: "高速无刷美发电器箱规表",
-        b4Title: "全系整机均经 24 小时通电老化",
-        b4Body: "月锁定产能 220,000 台，大货交期 18 至 25 天。每块 PCBA 主板、锂电 BMS 保护板与无刷电机均完成 100% 满载 24 小时通电老化测试与驻厂 AQL 2.5 验货。",
-        b4Btn1: "打开 24 款完整锂电箱规总表",
-        b4Btn2: "24h 老化规程与 30/40/30 结算",
-        b5Title: "合规锂电个护深圳或胶州集拼直发",
-        b5Body: "全系随货提供 CE-EMC、FCC、RoHS 及 UN38.3 / MSDS 海空运锂电鉴定书，支持深圳整柜直发或转运青岛胶州 JZ-13 自营 1,600㎡ 集拼仓多品类合柜监装。直联：Wade Zuo (+86 15376737107 · wade@sasupply.cn)。",
-        b5Btn1: "配置试单 / 20GP / 40HQ 装柜 BOM",
-        b5Btn2: "浏览 4 大硬件线与 24 款箱规",
-        b5Btn3: "公司底座与 JZ-13 集拼保障",
-        dlgCatTitle: "SZ-12 深圳个护小家电与便携雾化硬件白牌选品工作台",
-        dlgCatSub: "CE-EMC · FCC Part 15 · RoHS 2.0 · UN38.3 锂电海空运报告齐全 · 月产能 220,000 台",
-        goToBomBtn: "打开装柜 BOM 测算台",
-        btnClose: "关闭",
-        tabCapsules: "4 大主力白牌硬件系列",
-        tabSkus: "24 款完整外箱与锂电规格名录",
-        tabCraft: "微孔雾化、无刷电机与 PCBA 老化工艺",
-        dlgCatHint: "全系标配无字哑光磁吸/天地精装内托白盒及五层防摔无字外贸牛皮纸箱。",
-        catAll: "全部 24 款 SKU",
-        catAroma: "无水冷喷香氛雾化 (6)",
-        catHair: "高速无刷美发电器 (6)",
-        catSkin: "红光微电流与冷喷美肤 (6)",
-        catOral: "声波口腔与便携理容 (6)",
-        searchPlaceholder: "搜索 SKU、无水香氛、无刷吹风机、650nm红光、UN38.3、毫安...",
-        thSku: "SKU 编号",
-        thName: "机型名称与 CMF 表面工艺",
-        thMotor: "核心模组与电池容量",
-        thCert: "认证与电压插头",
-        thPcs: "装箱台数",
-        thDim: "外箱(cm) / CBM",
-        thGw: "毛重(kg)",
-        thMoq: "起订箱数",
-        thBom: "BOM箱数",
-        tableFootNote: "点击任意行 + 号即可实时计入试单或 20GP / 40HQ 锂电装柜 BOM 清单。",
-        craft1Title: "伯努利无水纯精油微米级冷喷机芯",
-        craft1Text: "精密 CNC 黄铜与 316L 不锈钢文丘里微喷嘴将高纯精油雾化为 1-3 微米悬浮干雾，零加水、零加热破坏、免除水箱结垢发霉。",
-        craft1Spec: "运行噪音 < 28 dB · 耐高浓精油腐蚀气泵",
-        craft2Title: "180目细砂阳极氧化铝与丝绒肤感 CMF",
-        craft2Text: "跨机型统一调校香槟沙金、玫瑰钛粉、珍珠雾白与深空板岩蓝，兼顾 6063-T6 铝合金CNC外壳、UV 丝绒亲肤涂层与 PVD 金属装饰环。",
-        craft2Spec: "48h 盐雾与纯精油滴落耐腐蚀测试通过",
-        craft3Title: "100% 整机与 PCBA 24 小时满载通电老化",
-        craft3Text: "大货逐台执行充放电温升循环、NTC 过温断电保护校验、高压绝缘耐压测试及 EMC 电磁兼容摸底扫描，不良率低于千分之一点五。",
-        craft3Spec: "UN38.3 / IEC 62133 电芯认证 · 批次老化日志留档",
-        bomTitle: "交互式试单拼箱 / 20GP / 40HQ 个护电子 BOM 与一键纯文本询盘台",
-        bomSub: "实时计算总箱数、台数、CBM、毛重及 UN38.3 锂电箱数占比，生成零星号纯文本询盘单直发 Wade Zuo",
-        btnAddMoreSkus: "+ 继续挑选 24 款硬件 SKU",
-        presetTrial: "个护爆款试单包 (8箱混批)",
-        preset20: "20GP 渠道整柜配比 (460箱)",
-        preset40: "40HQ 品牌分销高柜 (1120箱)",
-        presetClear: "清空清单",
-        modeLcl: "JZ-13 集拼散货 (<15 CBM)",
-        mode20: "20GP 平柜 (28.0 CBM)",
-        mode40: "40HQ 高柜 (68.0 CBM)",
-        statCtnsLbl: "总外箱数 (Ctns)",
-        statPcsLbl: "硬件总台/套数",
-        statCbmLbl: "总体积 (CBM)",
-        statGwLbl: "总毛重 (kg)",
-        lblMarket: "目标市场电压插头与安规认证",
-        mktUs: "美加市场 (110-120V 美规插头+Type-C · FCC / ETL / UN38.3)",
-        mktEu: "欧盟市场 (220-240V 欧规圆插+Type-C · CE-EMC / RoHS / UN38.3)",
-        mktAu: "英澳市场 (230-240V 英规/澳规插头 · UKCA / RCM / UN38.3)",
-        mktUsb: "纯无线 Type-C 5V/9V 通用款 (CE / FCC / RoHS / UN38.3)",
-        lblCmf: "机身 CMF 配色组合方案",
-        cmfMix: "香槟沙金 + 玫瑰钛粉 + 深空板岩蓝 (1:1:1 混色装)",
-        cmfLight: "珍珠雾白 + 香槟沙金高定浅色系 (1:1)",
-        cmfCustom: "按买手指定潘通色号定制阳极氧化/肤感漆",
-        lblTrim: "OEM 机身打标与礼盒内托规格",
-        trmLaser: "机身激光镭雕/丝印 Logo + 素面哑光精装盒 + 模压内托",
-        trmBlank: "100% 纯白牌中性无字精装天地盒 + 编织 Type-C 线",
-        trmRetail: "定制全彩印刷封套 + 烫金磁吸礼盒 + 多语种说明书",
-        lblIncoterm: "贸易条款与锂电出运方式",
-        incFob: "FOB 深圳港 / 青岛港 (30/40/30 结算 · 含 UN38.3 全套文件)",
-        incCif: "CIF 目的港 (支持青岛胶州 JZ-13 仓跨厂集拼合柜)",
-        incDdp: "DDP 门到仓双清包税 (UN3481 内置锂电合规专线)",
-        lblBuyer: "采购公司 / 联系人与目的港",
-        lblWindow: "期望功能样机与大货出运窗口",
-        buyerPlaceholder: "例如：Aura Home & Beauty Tech - 洛杉矶 / 汉堡港",
-        windowPlaceholder: "例如：7天内寄出 5 台功能工程样，下月装柜",
-        bomRightTitle: "纯文本标准化询盘单（零星号纯净格式）",
-        btnSendWa: "通过 WhatsApp 直发 BOM 询盘 (+86 15376737107)",
-        btnSendMail: "通过邮件发送正式询盘 (wade@sasupply.cn)",
-        btnCopyText: "一键复制纯文本 BOM 询盘单",
-        compDlgTitle: "SASUPPLY Co., Ltd. | 鋆泓(青岛)国际贸易有限公司",
-        compDlgSub: "SZ-12 深圳个护小家电与便携电子基地 · 青岛胶州 JZ-13 自营 1,600㎡ 出口集拼仓",
-        qcTitle: "30 / 40 / 30 节点验货付款保障机制",
-        qcDesc: "每批次大货均完成 24 小时满载通电老化、高压绝缘耐压测试与 UN38.3 锂电跌落包装核验，出具驻厂 AQL 2.5 验货报告。",
-        ms1Title: "锁电芯与手板确认",
-        ms1Desc: "锁定认证锂电批次、CMF 封样金样及礼盒刀模结构",
-        ms2Title: "24h 老化与 AQL 2.5",
-        ms2Desc: "完成 24h 通电老化记录、EMC/安规核验与驻厂验货后支付",
-        ms3Title: "视频监装见提单",
-        ms3Desc: "全程视频拍箱号铅封监装，凭海运/空运提单副本结清尾款",
-        qcStepsHeading: "深圳基地四道电子可靠性与安规专检",
-        footContactH: "公司共享底座信息与业务直联",
-        footEntityH: "公司主体：SASUPPLY Co., Ltd. | 鋆泓(青岛)国际贸易有限公司 (Junhong (Qingdao) International Trading Co., Ltd.)",
-        footAddr: "办公地址：中国山东省青岛市黄岛区黄河东路 179 号楼 (Building 179, Huanghe East Road, Huangdao District, Qingdao)",
-        footHub: "集拼周转仓：青岛胶州 1,600㎡ 自营出口集拼仓（JZ-13，同步支持深圳盐田/蛇口整柜直发）",
-        footDirector: "业务总监：Wade Zuo (Sales Director)"
       }
     };
 
@@ -1841,138 +2121,107 @@
         slot: "slot-04",
         img: "assets/cards/slot-04.webp",
         packEn: "20 Units / Ctn · 0.056 CBM",
-        packZh: "20 台/箱 · 0.056 CBM",
         titleEn: "CNC Anodized Cordless Waterless Cold-Air Aroma Nebulizer Series",
-        titleZh: "CNC 阳极氧化铝无线无水冷喷纯精油香氛雾化器家族系列",
         subEn: "Home 100ml pillar, car cup-holder tumbler, and pocket travel nebulizers accepting standard essential-oil bottles with zero water tank.",
-        subZh: "涵盖客厅 100ml 高柱款、车载桌面杯型款与迷你差旅款，直旋标准纯精油瓶，免加水免除垢低于 28dB 静音冷喷。",
         tabsEn: ["Hardware & Battery", "CMF & Rigid Box", "OEM & Master Carton"],
-        tabsZh: ["雾化机芯与锂电", "阳极CMF与精装盒", "贴牌与外箱规格"],
         panelsEn: [
           [["Atomization Core", "Bernoulli Twin-Valve Micro-Pump (1-3 um Dry Mist, <28 dB)"], ["Battery & Runtime", "5,000 mAh Li-ion (18.5Wh UN38.3) · USB-C 5V/2A · 45h Timed"], ["Vial Compatibility", "Direct Screw-In 15ml / 50ml / 100ml Neat Essential Oil"]],
           [["Shell Material", "6063-T6 CNC Bead-Blasted Anodized Aluminum + Oil-Proof PPS"], ["Stock CMF Finishes", "Champagne Sand-Gold, Blush Rose-Titanium, Midnight Slate"], ["Inner Gift Box", "Unprinted Matte Rigid Magnetic Box + Molded Tray + Braided USB-C"]],
           [["OEM Customization", "Laser-Etched Body Logo, Custom Mist Duty Cycle & BLE App"], ["Compliance Dossier", "CE-EMC, FCC Part 15, RoHS 2.0, UN38.3 & Sea/Air MSDS"], ["Export Carton Spec", "20 Units / Ctn · 52 x 36 x 30 cm (0.056 CBM) · G.W. 14.2 kg"]]
         ],
-        panelsZh: [
-          [["雾化机芯技术", "伯努利双阀微压冷喷泵（1-3微米悬浮干雾，噪音 <28 dB）"], ["锂电与续航", "5000mAh 认证锂电 (18.5Wh UN38.3) · Type-C 充电 · 45h 间歇续航"], ["精油瓶兼容", "免水箱直旋 15ml / 50ml / 100ml 国际标准螺口纯精油瓶"]],
-          [["机身外壳材质", "6063-T6 航空铝 CNC 180目细砂阳极氧化 + 耐精油腐蚀 PPS 内胆"], ["常备 CMF 色系", "暖香槟沙金、玫瑰钛粉、深海板岩蓝（支持潘通色定制）"], ["单机精装内盒", "无字哑光磁吸精装白盒 + 定制环保模压内托 + 编织充电线"]],
-          [["OEM 深度定制", "机身无痕激光镭雕 Logo、喷雾间歇档位程序与蓝牙定时固件"], ["出口认证文件", "CE-EMC、FCC、RoHS 2.0、UN38.3 锂电检测报告与海空运 MSDS"], ["大货外箱体积", "20 台/箱 · 52 x 36 x 30 cm (0.056 CBM) · 毛重 14.2 kg"]]
-        ]
       },
       {
         sku: "SZ12-HD07",
         slot: "slot-05",
         img: "assets/cards/slot-05.webp",
         packEn: "12 Sets / Ctn · 0.076 CBM",
-        packZh: "12 套/箱 · 0.076 CBM",
         titleEn: "110,000 RPM High-Speed Brushless Ionic Hair Dryer & Magnetic Nozzles",
-        titleZh: "110,000 RPM 高速无刷负离子吹风机与磁吸造型风嘴礼盒组",
         subEn: "Patent-clean solid T-barrel industrial silhouette with 200M negative-ion emitter, 100Hz NTC smart thermal ring, and 360-degree magnetic nozzles.",
-        subZh: "原创实心 T 型圆筒专利安全外观，内置两亿级负离子发生器、每秒百次 NTC 恒温芯片与三款 360 度双层隔热磁吸风嘴。",
         tabsEn: ["Hardware & Motor", "CMF & Rigid Box", "OEM & Master Carton"],
-        tabsZh: ["无刷电机与温控", "肤感CMF与礼盒", "安规插头与箱规"],
         panelsEn: [
           [["Brushless Motor", "110,000 RPM 3-Phase BLDC · 22 m/s Airflow · Ultra-Light 365g"], ["Thermal & Ionic", "100x/sec NTC Closed-Loop PID + 200M/cm3 Negative Ion"], ["AC Voltage Options", "110-120V US ALCI Plug or 220-240V EU/UK/AU Cord (1,500W)"]],
           [["Surface Finish", "UV Velvet Soft-Touch PC/ABS + PVD Satin Champagne/Copper Ring"], ["Included Nozzles", "2x Magnetic Styling Concentrators + 1x Curl Volumizing Diffuser"], ["Inner Gift Box", "Unprinted Rigid Presentation Box + Custom Molded Pulp Cradle"]],
           [["OEM Customization", "Custom Metallic Ring Color, Handle Logo & Salon 2.8m Cord"], ["Safety Approvals", "CE-LVD, CE-EMC, RoHS 2.0, ETL/UL 859 ALCI, UKCA & SAA"], ["Export Carton Spec", "12 Sets / Ctn · 58 x 42 x 31 cm (0.076 CBM) · G.W. 15.8 kg"]]
         ],
-        panelsZh: [
-          [["高速无刷电机", "110,000 转三相高速无刷电机 · 22 m/s 风速 · 365g 轻量化机身"], ["恒温与负离子", "每秒 100 次 NTC 闭环恒温护发 + 2 亿级高浓度负离子抚平毛躁"], ["多国电压插头", "110-120V 美规带 ALCI 漏保插头 / 220-240V 欧英澳规线材 (1500W)"]],
-          [["表面工艺配色", "UV 丝绒亲肤哑光涂层 + PVD 真空电镀香槟金/玫瑰铜装饰环"], ["标配磁吸附件", "双尺寸双层防烫磁吸顺滑集风嘴 + 卷发空气感扩散风嘴"], ["单套精装内盒", "素面高克重精装天地礼盒 + 甘蔗浆环保模压防震内托"]],
-          [["OEM 深度定制", "定制撞色电镀环、手柄镭雕/烫金 Logo 及沙龙级 2.8 米电源线"], ["安规与电磁认证", "CE-LVD/EMC、RoHS 2.0、北美 ETL/UL859 漏保、UKCA 与澳洲 SAA"], ["大货外箱体积", "12 套/箱 · 58 x 42 x 31 cm (0.076 CBM) · 毛重 15.8 kg"]]
-        ]
       },
       {
         sku: "SZ12-SK13",
         slot: "slot-06",
         img: "assets/cards/slot-06.webp",
         packEn: "30 Units / Ctn · 0.052 CBM",
-        packZh: "30 台/箱 · 0.052 CBM",
         titleEn: "650nm Red-Light EMS Sculpting Wand & 316L Nano-Mist Serum Sprayer",
-        titleZh: "650nm 红光微电流冷热塑颜仪与 316L 微孔精华冷喷补水仪系列",
         subEn: "Multi-modal beauty electronics: 650nm/850nm LED + EMS facial wand, Peltier hot-cold cryo wand, and ultrasonic nano-mist serum airbrush.",
-        subZh: "北美与欧洲美妆渠道高复购单品：650/850nm 双波段红光微电流提拉仪、半导体冰敷热导消肿仪及微米级精华高压冷喷仪。",
         tabsEn: ["Beauty Tech Spec", "CMF & Rigid Box", "OEM & Master Carton"],
-        tabsZh: ["光电与雾化参数", "亲肤导头与礼盒", "合规与外箱规格"],
         panelsEn: [
           [["Optical & EMS Spec", "650nm Red + 850nm NIR LEDs · 3-Level 350uA Microcurrent"], ["Cryo / Mist Tech", "Peltier 12C Cool / 42C Warm Head · 110kHz 316L Piezo Mesh"], ["Battery & Base", "1,200-2,000 mAh Li-Po (UN38.3) + Magnetic USB-C Dock"]],
           [["Skin-Contact Head", "Medical-Grade 316L Stainless / Titanium-Plated Hypoallergenic"], ["Body CMF Palette", "Pearl Ivory + Champagne Gold, Blush Rose-Titanium, Sand-Gold"], ["Inner Gift Box", "Unprinted White Rigid Gift Box + Die-Cut EVA Foam Insert"]],
           [["OEM Customization", "Custom Wavelength Mix, Treatment Timer Voice/Beep & Pouch"], ["Compliance Dossier", "CE-EMC, FCC, RoHS 2.0, IEC 62471 Photobiological & UN38.3"], ["Export Carton Spec", "30 Units / Ctn · 50 x 36 x 29 cm (0.052 CBM) · G.W. 12.6 kg"]]
         ],
-        panelsZh: [
-          [["光电微电流参数", "650nm 红光 + 850nm 近红外灯珠 · 三档 350uA 仿生微电流紧致"], ["冷热与纳米冷喷", "半导体制冷 12℃ 冰敷 / 42℃ 热导 · 110kHz 医用钢微孔精华雾化"], ["电池与充电座", "1200-2000mAh 聚合物锂电 (UN38.3) + 桌面立式磁吸充电底座"]],
-          [["贴肤导头材质", "316L 医用级不锈钢 / 镀钛低敏导头（零镍析出通过皮肤致敏测试）"], ["机身 CMF 色系", "珍珠雾白拼香槟金、玫瑰钛粉、暖沙香槟金"], ["单机精装内盒", "素面精装硬质白盒 + 高密植绒/EVA 模切防震内托"]],
-          [["OEM 深度定制", "灯珠波段配比、3分钟分区换区蜂鸣提醒固件及丝绒收纳袋定制"], ["出口认证文件", "CE-EMC、FCC、RoHS、IEC 62471 光生物安全报告及 UN38.3"], ["大货外箱体积", "30 台/箱 · 50 x 36 x 29 cm (0.052 CBM) · 毛重 12.6 kg"]]
-        ]
       },
       {
         sku: "SZ12-OC19",
         slot: "slot-07",
         img: "assets/cards/slot-07.webp",
         packEn: "24 Sets / Ctn · 0.058 CBM",
-        packZh: "24 套/箱 · 0.058 CBM",
         titleEn: "IPX7 Cordless Water Flosser, Maglev Sonic Brush & CNC Pocket Shaver",
-        titleZh: "IPX7 竖纹便携冲牙器、磁悬浮声波牙刷与 CNC 双刀头旅行剃须套组",
         subEn: "Coordinated bathroom & travel grooming hardware: 1400-1800 BPM pulse oral irrigator, 40,000 VPM sonic toothbrush, and pocket CNC foil/rotary shaver.",
-        subZh: "洗漱与差旅个护理容同色系硬件：1800次/分高频脉冲便携冲牙器、40,000次/分磁悬浮声波牙刷及全金属磁吸盖便携剃须刀。",
         tabsEn: ["Performance & IPX7", "CMF & Travel Case", "OEM & Master Carton"],
-        tabsZh: ["防水动力与续航", "精密机身与收纳盒", "合规与外箱规格"],
         panelsEn: [
           [["Flosser & Brush", "40-120 PSI Micro-Pulse Pump (180ml) · 40,000 VPM Maglev Motor"], ["Pocket Shaver", "8,500 RPM High-Torque Motor + Self-Sharpening Floating Blades"], ["Waterproof & Cell", "True IPX7 Potted PCBA · 1,500-2,500 mAh Li-ion (60-Day Brush)"]],
           [["Industrial Craft", "Anti-Slip Micro-Fluted Matte ABS, Food-Grade PCTG & CNC Alloy"], ["Travel Case Kit", "Rigid Matte Travel Clamshell Holding Nozzles, Brush Heads & Cord"], ["Stock CMF Family", "Slate-Blue + Champagne Ring, Glacier Ivory, Anodized Titanium"]],
           [["OEM Customization", "DuPont Bristle Color Pattern, Replacement Refill SKU Packs"], ["Compliance Dossier", "CE-EMC, FCC, RoHS 2.0, FDA Food-Contact PCTG & UN38.3"], ["Export Carton Spec", "24 Sets / Ctn · 52 x 38 x 29 cm (0.058 CBM) · G.W. 13.4 kg"]]
         ],
-        panelsZh: [
-          [["冲牙器与声波刷", "40-120 PSI 变频脉冲水泵 (180ml水箱) · 40,000次/分磁悬浮声波马达"], ["迷你便携剃须刀", "8500 RPM 高扭矩微型马达 + 自研磨双环浮动精钢刀网与磁吸保护盖"], ["防水等级与续航", "整机灌胶真 IPX7 全身水洗 · 1500-2500mAh 锂电（牙刷 60 天续航）"]],
-          [["工业材质细节", "防滑微竖纹肤感机身、食品级半透黑灰 PCTG 水箱与全铝 CNC 机身"], ["差旅硬壳套装", "配素面哑光便携旅行收纳硬盒（嵌齐替换喷嘴、杜邦刷头与编织线）"], ["常备 CMF 色系", "板岩蓝拼香槟金环、冰川雾白、钛沙阳极原色"]],
-          [["OEM 深度定制", "杜邦褪色提醒刷毛拼色、替换喷嘴/刷头耗材独立复购装同步供应"], ["出口认证文件", "CE-EMC、FCC、RoHS 2.0、水箱食品接触级报告及 UN38.3"], ["大货外箱体积", "24 套/箱 · 52 x 38 x 29 cm (0.058 CBM) · 毛重 13.4 kg"]]
-        ]
       }
     ];
 
     var SKU_CATALOG = [
-      { sku: "SZ12-AD01", cat: "aroma", catEn: "Waterless Nebulizers", catZh: "无水冷喷香氛雾化", nameEn: "100ml CNC Anodized Pillar Waterless Cold-Air Diffuser (Champagne)", nameZh: "100ml 客厅高柱款 CNC 阳极氧化铝无水冷喷香氛机（香槟沙金）", modEn: "Bernoulli Twin-Pump <28dB · 5000mAh (18.5Wh)", modZh: "伯努利静音冷喷泵 <28dB · 5000mAh 锂电", cert: "CE/FCC/RoHS/UN38.3", pcs: 16, dim: "52x38x32", cbm: 0.063, gw: 14.8, moq: 5, batt: true },
-      { sku: "SZ12-AD02", cat: "aroma", catEn: "Waterless Nebulizers", catZh: "无水冷喷香氛雾化", nameEn: "Car & Desk Tumbler Cordless Waterless Nebulizer (Rose-Titanium)", nameZh: "车载与桌面杯型无线无水纯精油冷喷雾化器（玫瑰钛粉）", modEn: "15/20ml Direct Bottle · 2500mAh (9.25Wh) AutoStart", modZh: "直旋 15/20ml 精油瓶 · 2500mAh 随车启停", cert: "CE/FCC/RoHS/UN38.3", pcs: 24, dim: "50x36x28", cbm: 0.050, gw: 12.6, moq: 5, batt: true },
-      { sku: "SZ12-AD03", cat: "aroma", catEn: "Waterless Nebulizers", catZh: "无水冷喷香氛雾化", nameEn: "Pocket Travel Mini Anodized Waterless Nebulizer (Midnight Slate)", nameZh: "迷你差旅款 CNC 铝合金便携无水冷喷香氛仪（深海板岩蓝）", modEn: "10/15ml Vial · 2000mAh (7.4Wh) · 3 Mist Timers", modZh: "直旋 10/15ml 精油瓶 · 2000mAh 三档定时", cert: "CE/FCC/RoHS/UN38.3", pcs: 36, dim: "48x36x28", cbm: 0.048, gw: 13.2, moq: 5, batt: true },
-      { sku: "SZ12-AD04", cat: "aroma", catEn: "Waterless Nebulizers", catZh: "无水冷喷香氛雾化", nameEn: "BLE App-Controlled 120ml Smart Hotel/Home Cold-Air Diffuser", nameZh: "120ml 蓝牙 App 智能排程大空间无水冷喷香氛机（大堂/居家）", modEn: "1,500 Sq.Ft Coverage · 6000mAh / USB-C Dual Power", modZh: "覆盖 140㎡ 大空间 · 6000mAh 充插两用", cert: "CE-RED/FCC-ID/UN38.3", pcs: 12, dim: "54x40x34", cbm: 0.073, gw: 15.4, moq: 5, batt: true },
-      { sku: "SZ12-AD05", cat: "aroma", catEn: "Waterless Nebulizers", catZh: "无水冷喷香氛雾化", nameEn: "Dual-Bottle Scent Switching Anodized Desktop Nebulizer", nameZh: "双精油仓一键切换昼夜香型 CNC 铝合金桌面无水雾化器", modEn: "2 x 15ml Independent Chambers · 4000mAh Li-ion", modZh: "双 15ml 独立防串味雾化仓 · 4000mAh", cert: "CE/FCC/RoHS/UN38.3", pcs: 20, dim: "52x38x30", cbm: 0.059, gw: 14.4, moq: 5, batt: true },
-      { sku: "SZ12-AD06", cat: "aroma", catEn: "Waterless Nebulizers", catZh: "无水冷喷香氛雾化", nameEn: "Travertine-Base Ambient Warm-LED Cordless Waterless Diffuser", nameZh: "天然洞石底座暖光呼吸灯无线无水冷喷香氛夜灯", modEn: "2700K Warm Halo + Neat Oil Cold Mist · 4000mAh", modZh: "2700K 暖光氛围环 + 纯精油冷喷 · 4000mAh", cert: "CE/FCC/RoHS/UN38.3", pcs: 16, dim: "52x38x32", cbm: 0.063, gw: 15.9, moq: 5, batt: true },
+      { sku: "SZ12-AD01", cat: "aroma", catEn: "Waterless Nebulizers", nameEn: "100ml CNC Anodized Pillar Waterless Cold-Air Diffuser (Champagne)", modEn: "Bernoulli Twin-Pump <28dB · 5000mAh (18.5Wh)", cert: "CE/FCC/RoHS/UN38.3", pcs: 16, dim: "52x38x32", cbm: 0.063, gw: 14.8, moq: 5, batt: true },
+      { sku: "SZ12-AD02", cat: "aroma", catEn: "Waterless Nebulizers", nameEn: "Car & Desk Tumbler Cordless Waterless Nebulizer (Rose-Titanium)", modEn: "15/20ml Direct Bottle · 2500mAh (9.25Wh) AutoStart", cert: "CE/FCC/RoHS/UN38.3", pcs: 24, dim: "50x36x28", cbm: 0.050, gw: 12.6, moq: 5, batt: true },
+      { sku: "SZ12-AD03", cat: "aroma", catEn: "Waterless Nebulizers", nameEn: "Pocket Travel Mini Anodized Waterless Nebulizer (Midnight Slate)", modEn: "10/15ml Vial · 2000mAh (7.4Wh) · 3 Mist Timers", cert: "CE/FCC/RoHS/UN38.3", pcs: 36, dim: "48x36x28", cbm: 0.048, gw: 13.2, moq: 5, batt: true },
+      { sku: "SZ12-AD04", cat: "aroma", catEn: "Waterless Nebulizers", nameEn: "BLE App-Controlled 120ml Smart Hotel/Home Cold-Air Diffuser", modEn: "1,500 Sq.Ft Coverage · 6000mAh / USB-C Dual Power", cert: "CE-RED/FCC-ID/UN38.3", pcs: 12, dim: "54x40x34", cbm: 0.073, gw: 15.4, moq: 5, batt: true },
+      { sku: "SZ12-AD05", cat: "aroma", catEn: "Waterless Nebulizers", nameEn: "Dual-Bottle Scent Switching Anodized Desktop Nebulizer", modEn: "2 x 15ml Independent Chambers · 4000mAh Li-ion", cert: "CE/FCC/RoHS/UN38.3", pcs: 20, dim: "52x38x30", cbm: 0.059, gw: 14.4, moq: 5, batt: true },
+      { sku: "SZ12-AD06", cat: "aroma", catEn: "Waterless Nebulizers", nameEn: "Travertine-Base Ambient Warm-LED Cordless Waterless Diffuser", modEn: "2700K Warm Halo + Neat Oil Cold Mist · 4000mAh", cert: "CE/FCC/RoHS/UN38.3", pcs: 16, dim: "52x38x32", cbm: 0.063, gw: 15.9, moq: 5, batt: true },
 
-      { sku: "SZ12-HD07", cat: "hair", catEn: "High-Speed Hair Tech", catZh: "高速无刷美发电器", nameEn: "110,000 RPM Brushless Ionic Hair Dryer + 3 Magnetic Nozzles", nameZh: "110,000 转高速无刷负离子吹风机 + 三磁吸造型风嘴礼盒装", modEn: "1500W 3-Phase BLDC · 200M Ions · 100Hz NTC", modZh: "1500W 高速无刷 · 2亿负离子 · 百次恒温", cert: "CE-LVD/ETL/UKCA/SAA", pcs: 12, dim: "58x42x31", cbm: 0.076, gw: 15.8, moq: 5, batt: false },
-      { sku: "SZ12-HD08", cat: "hair", catEn: "High-Speed Hair Tech", catZh: "高速无刷美发电器", nameEn: "Foldable Dual-Voltage Travel 110,000 RPM High-Speed Dryer", nameZh: "90度折叠手柄全球双电压差旅高速无刷负离子吹风机 (310g)", modEn: "100-240V Auto Dual-Volt · 310g Ultra-Compact", modZh: "100-240V 全球宽电压自动识别 · 310g 超轻", cert: "CE-LVD/ETL/PSE/SAA", pcs: 16, dim: "54x40x32", cbm: 0.069, gw: 14.6, moq: 5, batt: false },
-      { sku: "SZ12-HD09", cat: "hair", catEn: "High-Speed Hair Tech", catZh: "高速无刷美发电器", nameEn: "5-in-1 Coanda Air-Wrap Multi-Styler & Brushless Dryer Kit", nameZh: "五合一康达气流自动卷发顺滑多功能高速无刷美发造型套装", modEn: "110,000 RPM BLDC + L/R Barrels, Brush & Dryer Head", modZh: "11万转无刷主机 + 左右卷发筒/顺滑梳/风嘴", cert: "CE-LVD/ETL/RoHS/SAA", pcs: 8, dim: "58x42x36", cbm: 0.088, gw: 16.2, moq: 5, batt: false },
-      { sku: "SZ12-HD10", cat: "hair", catEn: "High-Speed Hair Tech", catZh: "高速无刷美发电器", nameEn: "Cordless USB-C Ceramic Thermal Straightening & Volumizing Comb", nameZh: "无线便携 MCH 陶瓷速热负离子直发蓬松造型梳（带防误触锁）", modEn: "MCH 30s Heat-Up (160-200C) · 4500mAh Li-ion", modZh: "MCH 30秒速热三档控温 · 4500mAh 锂电", cert: "CE/FCC/RoHS/UN38.3", pcs: 30, dim: "50x36x28", cbm: 0.050, gw: 12.8, moq: 5, batt: true },
-      { sku: "SZ12-HD11", cat: "hair", catEn: "High-Speed Hair Tech", catZh: "高速无刷美发电器", nameEn: "Infrared Steam-Mist Conditioning Ceramic Flat Iron Styler", nameZh: "微米水离子护发蒸汽红外陶瓷浮动面板直卷两用夹板", modEn: "Ultrasonic Conditioning Mist + Floating Titanium Plate", modZh: "超声波护发冷雾 + 钛金浮动面板双电压", cert: "CE-LVD/ETL/RoHS", pcs: 20, dim: "52x38x30", cbm: 0.059, gw: 14.2, moq: 5, batt: false },
-      { sku: "SZ12-HD12", cat: "hair", catEn: "High-Speed Hair Tech", catZh: "高速无刷美发电器", nameEn: "630nm Red-Light & EMS Scalp Essence Applicator Massage Comb", nameZh: "630nm 红光微电流头皮导液震动按摩护理梳（可拆卸金属滚珠仓）", modEn: "8-Ball Titanium Essence Tank + 630nm LED + EMS", modZh: "8滚珠精准导液金属仓 + 红光养护 + 微电流", cert: "CE/FCC/RoHS/UN38.3", pcs: 36, dim: "48x36x28", cbm: 0.048, gw: 12.4, moq: 5, batt: true },
+      { sku: "SZ12-HD07", cat: "hair", catEn: "High-Speed Hair Tech", nameEn: "110,000 RPM Brushless Ionic Hair Dryer + 3 Magnetic Nozzles", modEn: "1500W 3-Phase BLDC · 200M Ions · 100Hz NTC", cert: "CE-LVD/ETL/UKCA/SAA", pcs: 12, dim: "58x42x31", cbm: 0.076, gw: 15.8, moq: 5, batt: false },
+      { sku: "SZ12-HD08", cat: "hair", catEn: "High-Speed Hair Tech", nameEn: "Foldable Dual-Voltage Travel 110,000 RPM High-Speed Dryer", modEn: "100-240V Auto Dual-Volt · 310g Ultra-Compact", cert: "CE-LVD/ETL/PSE/SAA", pcs: 16, dim: "54x40x32", cbm: 0.069, gw: 14.6, moq: 5, batt: false },
+      { sku: "SZ12-HD09", cat: "hair", catEn: "High-Speed Hair Tech", nameEn: "5-in-1 Coanda Air-Wrap Multi-Styler & Brushless Dryer Kit", modEn: "110,000 RPM BLDC + L/R Barrels, Brush & Dryer Head", cert: "CE-LVD/ETL/RoHS/SAA", pcs: 8, dim: "58x42x36", cbm: 0.088, gw: 16.2, moq: 5, batt: false },
+      { sku: "SZ12-HD10", cat: "hair", catEn: "High-Speed Hair Tech", nameEn: "Cordless USB-C Ceramic Thermal Straightening & Volumizing Comb", modEn: "MCH 30s Heat-Up (160-200C) · 4500mAh Li-ion", cert: "CE/FCC/RoHS/UN38.3", pcs: 30, dim: "50x36x28", cbm: 0.050, gw: 12.8, moq: 5, batt: true },
+      { sku: "SZ12-HD11", cat: "hair", catEn: "High-Speed Hair Tech", nameEn: "Infrared Steam-Mist Conditioning Ceramic Flat Iron Styler", modEn: "Ultrasonic Conditioning Mist + Floating Titanium Plate", cert: "CE-LVD/ETL/RoHS", pcs: 20, dim: "52x38x30", cbm: 0.059, gw: 14.2, moq: 5, batt: false },
+      { sku: "SZ12-HD12", cat: "hair", catEn: "High-Speed Hair Tech", nameEn: "630nm Red-Light & EMS Scalp Essence Applicator Massage Comb", modEn: "8-Ball Titanium Essence Tank + 630nm LED + EMS", cert: "CE/FCC/RoHS/UN38.3", pcs: 36, dim: "48x36x28", cbm: 0.048, gw: 12.4, moq: 5, batt: true },
 
-      { sku: "SZ12-SK13", cat: "skincare", catEn: "LED & Mist Skincare", catZh: "红光微电流与冷喷美肤", nameEn: "650nm/850nm Red-Light + EMS Microcurrent Facial Sculpting Wand", nameZh: "650/850nm 双波段红光微电流温感提拉塑颜美容仪（配磁吸座）", modEn: "Red/NIR LED + 350uA EMS + 40C Warm · 1500mAh", modZh: "红光近红外 + 三档微电流 + 40℃温感 · 1500mAh", cert: "CE/FCC/IEC62471/UN38.3", pcs: 30, dim: "50x36x29", cbm: 0.052, gw: 12.6, moq: 5, batt: true },
-      { sku: "SZ12-SK14", cat: "skincare", catEn: "LED & Mist Skincare", catZh: "红光微电流与冷喷美肤", nameEn: "Peltier 12C Cryo-Cool & 42C Thermo Depuffing Facial Wand", nameZh: "半导体制冷 12℃ 冰敷消肿与 42℃ 热导精华促渗双效美容仪", modEn: "3-Sec Instant Peltier Cryo/Heat + Sonic Vibration", modZh: "3秒瞬冷冰敷锁毛孔 / 热导促渗 · 2000mAh", cert: "CE/FCC/RoHS/UN38.3", pcs: 30, dim: "50x36x29", cbm: 0.052, gw: 13.1, moq: 5, batt: true },
-      { sku: "SZ12-SK15", cat: "skincare", catEn: "LED & Mist Skincare", catZh: "红光微电流与冷喷美肤", nameEn: "316L Piezo-Mesh Handheld Nano-Mist Facial Essence Atomizer", nameZh: "316L 微孔压电纳米级精华爽肤水高压冷喷补水仪（香槟沙金）", modEn: "110kHz 316L Micro-Mesh · 15ml Detachable Pod · 1200mAh", modZh: "110kHz 不锈钢微孔雾化片 · 可拆洗精华仓", cert: "CE/FCC/RoHS/UN38.3", pcs: 40, dim: "48x36x28", cbm: 0.048, gw: 11.8, moq: 5, batt: true },
-      { sku: "SZ12-SK16", cat: "skincare", catEn: "LED & Mist Skincare", catZh: "红光微电流与冷喷美肤", nameEn: "160kPa Cordless Micro-Jet Oxygen Serum Airbrush Sprayer", nameZh: "160kPa 高压微米注氧水光精华喷雾导入仪（全铝合金机身）", modEn: "0.3mm Precision Nozzle · CNC Alloy Body · 1500mAh", modZh: "0.3mm 微米高压注氧喷枪 · CNC 铝合金外壳", cert: "CE/FCC/RoHS/UN38.3", pcs: 30, dim: "50x36x28", cbm: 0.050, gw: 13.4, moq: 5, batt: true },
-      { sku: "SZ12-SK17", cat: "skincare", catEn: "LED & Mist Skincare", catZh: "红光微电流与冷喷美肤", nameEn: "Ergonomic 3D Heated Red-Light & EMS Gua Sha Contouring Tool", nameZh: "人体工学 3D 镀钛导头恒温红光微电流面部颈部刮痧板", modEn: "630nm Red LED + 42C Constant Heat + Sonic + EMS", modZh: "630nm 红光 + 42℃恒温热敷 + 高频微震微电流", cert: "CE/FCC/RoHS/UN38.3", pcs: 40, dim: "48x36x26", cbm: 0.045, gw: 11.4, moq: 5, batt: true },
-      { sku: "SZ12-SK18", cat: "skincare", catEn: "LED & Mist Skincare", catZh: "红光微电流与冷喷美肤", nameEn: "Medical-Silicone 4-Wave Flexible Red/NIR LED Facial Mask", nameZh: "食品级液态硅胶四波段红光近红外便携折叠面罩（配无线遥控器）", modEn: "240 Dual-Core LEDs (630/660/850nm) · 3000mAh Controller", modZh: "240颗高能灯珠 (红光+近红外) · 3000mAh 控制器", cert: "CE/FCC/IEC62471/UN38.3", pcs: 16, dim: "52x38x32", cbm: 0.063, gw: 13.8, moq: 5, batt: true },
+      { sku: "SZ12-SK13", cat: "skincare", catEn: "LED & Mist Skincare", nameEn: "650nm/850nm Red-Light + EMS Microcurrent Facial Sculpting Wand", modEn: "Red/NIR LED + 350uA EMS + 40C Warm · 1500mAh", cert: "CE/FCC/IEC62471/UN38.3", pcs: 30, dim: "50x36x29", cbm: 0.052, gw: 12.6, moq: 5, batt: true },
+      { sku: "SZ12-SK14", cat: "skincare", catEn: "LED & Mist Skincare", nameEn: "Peltier 12C Cryo-Cool & 42C Thermo Depuffing Facial Wand", modEn: "3-Sec Instant Peltier Cryo/Heat + Sonic Vibration", cert: "CE/FCC/RoHS/UN38.3", pcs: 30, dim: "50x36x29", cbm: 0.052, gw: 13.1, moq: 5, batt: true },
+      { sku: "SZ12-SK15", cat: "skincare", catEn: "LED & Mist Skincare", nameEn: "316L Piezo-Mesh Handheld Nano-Mist Facial Essence Atomizer", modEn: "110kHz 316L Micro-Mesh · 15ml Detachable Pod · 1200mAh", cert: "CE/FCC/RoHS/UN38.3", pcs: 40, dim: "48x36x28", cbm: 0.048, gw: 11.8, moq: 5, batt: true },
+      { sku: "SZ12-SK16", cat: "skincare", catEn: "LED & Mist Skincare", nameEn: "160kPa Cordless Micro-Jet Oxygen Serum Airbrush Sprayer", modEn: "0.3mm Precision Nozzle · CNC Alloy Body · 1500mAh", cert: "CE/FCC/RoHS/UN38.3", pcs: 30, dim: "50x36x28", cbm: 0.050, gw: 13.4, moq: 5, batt: true },
+      { sku: "SZ12-SK17", cat: "skincare", catEn: "LED & Mist Skincare", nameEn: "Ergonomic 3D Heated Red-Light & EMS Gua Sha Contouring Tool", modEn: "630nm Red LED + 42C Constant Heat + Sonic + EMS", cert: "CE/FCC/RoHS/UN38.3", pcs: 40, dim: "48x36x26", cbm: 0.045, gw: 11.4, moq: 5, batt: true },
+      { sku: "SZ12-SK18", cat: "skincare", catEn: "LED & Mist Skincare", nameEn: "Medical-Silicone 4-Wave Flexible Red/NIR LED Facial Mask", modEn: "240 Dual-Core LEDs (630/660/850nm) · 3000mAh Controller", cert: "CE/FCC/IEC62471/UN38.3", pcs: 16, dim: "52x38x32", cbm: 0.063, gw: 13.8, moq: 5, batt: true },
 
-      { sku: "SZ12-OC19", cat: "oral", catEn: "Oral & Grooming Care", catZh: "声波口腔与便携理容", nameEn: "IPX7 Micro-Fluted Cordless Pulse Water Flosser (180ml Tank)", nameZh: "IPX7 竖纹防滑便携变频脉冲冲牙器（180ml 食品级水箱 + 4喷嘴）", modEn: "1400-1800 BPM (40-120 PSI) · 2000mAh USB-C", modZh: "1800次/分变频脉冲 · 2000mAh Type-C 快充", cert: "CE/FCC/RoHS/FDA/UN38.3", pcs: 24, dim: "52x38x29", cbm: 0.058, gw: 13.4, moq: 5, batt: true },
-      { sku: "SZ12-OC20", cat: "oral", catEn: "Oral & Grooming Care", catZh: "声波口腔与便携理容", nameEn: "40,000 VPM Maglev Sonic Toothbrush + Hard Travel Charging Case", nameZh: "40,000次/分磁悬浮声波电动牙刷（配便携硬壳旅行盒与 3 杜邦刷头）", modEn: "Maglev Brushless · 60-Day Runtime (1500mAh) · IPX7", modZh: "磁悬浮低噪声波马达 · 60天超长续航 · IPX7", cert: "CE/FCC/RoHS/FDA/UN38.3", pcs: 24, dim: "52x38x28", cbm: 0.055, gw: 12.8, moq: 5, batt: true },
-      { sku: "SZ12-OC21", cat: "oral", catEn: "Oral & Grooming Care", catZh: "声波口腔与便携理容", nameEn: "CNC Titanium-Sand Twin-Head Pocket Travel Shaver (Magnetic Cap)", nameZh: "CNC 钛沙阳极全金属双刀头磁吸盖迷你便携旅行剃须刀 (IPX7)", modEn: "8500 RPM High-Torque + Floating Steel Mesh · 800mAh", modZh: "8500转高扭马达 + 浮动双环精钢刀网 · 全身水洗", cert: "CE/FCC/RoHS/UN38.3", pcs: 40, dim: "48x36x26", cbm: 0.045, gw: 13.6, moq: 5, batt: true },
-      { sku: "SZ12-OC22", cat: "oral", catEn: "Oral & Grooming Care", catZh: "声波口腔与便携理容", nameEn: "Coordinated Oral Care Duo Gift Set (Water Flosser + Sonic Brush)", nameZh: "同色系便携冲牙器 + 磁悬浮声波牙刷双机洗漱差旅礼盒套装", modEn: "Matched Slate-Blue or Ivory Duo + Travel Hard Case", modZh: "同色系双机 + 便携收纳盒 + 4刷头喷嘴套装", cert: "CE/FCC/RoHS/UN38.3", pcs: 12, dim: "54x40x32", cbm: 0.069, gw: 14.2, moq: 5, batt: true },
-      { sku: "SZ12-OC23", cat: "oral", catEn: "Oral & Grooming Care", catZh: "声波口腔与便携理容", nameEn: "UV-C Sterilizing Wall/Travel Ultrasonic Dental Retainer Cleaner", nameZh: "45kHz 超声波高频震动 + UV-C 紫外线隐形牙套首饰清洗机", modEn: "45,000 Hz 316L Tank + 275nm UV-C LED (200ml)", modZh: "45kHz 医用钢内胆超声清洗 + UV-C 杀菌灯珠", cert: "CE-LVD/FCC/RoHS", pcs: 20, dim: "52x38x30", cbm: 0.059, gw: 13.9, moq: 5, batt: false },
-      { sku: "SZ12-OC24", cat: "oral", catEn: "Oral & Grooming Care", catZh: "声波口腔与便携理容", nameEn: "Ceramic-Blade SkinSafe IPX7 Waterproof Body & Beard Trimmer", nameZh: "R角防刮伤纳米陶瓷刀头 IPX7 全身水洗理容修剪器（配磁吸座）", modEn: "7000 RPM Low-Noise Motor + LED Spotlight · 1200mAh", modZh: "7000转低震静音马达 + 照明灯 + 立式充电座", cert: "CE/FCC/RoHS/UN38.3", pcs: 30, dim: "50x36x28", cbm: 0.050, gw: 12.9, moq: 5, batt: true }
+      { sku: "SZ12-OC19", cat: "oral", catEn: "Oral & Grooming Care", nameEn: "IPX7 Micro-Fluted Cordless Pulse Water Flosser (180ml Tank)", modEn: "1400-1800 BPM (40-120 PSI) · 2000mAh USB-C", cert: "CE/FCC/RoHS/FDA/UN38.3", pcs: 24, dim: "52x38x29", cbm: 0.058, gw: 13.4, moq: 5, batt: true },
+      { sku: "SZ12-OC20", cat: "oral", catEn: "Oral & Grooming Care", nameEn: "40,000 VPM Maglev Sonic Toothbrush + Hard Travel Charging Case", modEn: "Maglev Brushless · 60-Day Runtime (1500mAh) · IPX7", cert: "CE/FCC/RoHS/FDA/UN38.3", pcs: 24, dim: "52x38x28", cbm: 0.055, gw: 12.8, moq: 5, batt: true },
+      { sku: "SZ12-OC21", cat: "oral", catEn: "Oral & Grooming Care", nameEn: "CNC Titanium-Sand Twin-Head Pocket Travel Shaver (Magnetic Cap)", modEn: "8500 RPM High-Torque + Floating Steel Mesh · 800mAh", cert: "CE/FCC/RoHS/UN38.3", pcs: 40, dim: "48x36x26", cbm: 0.045, gw: 13.6, moq: 5, batt: true },
+      { sku: "SZ12-OC22", cat: "oral", catEn: "Oral & Grooming Care", nameEn: "Coordinated Oral Care Duo Gift Set (Water Flosser + Sonic Brush)", modEn: "Matched Slate-Blue or Ivory Duo + Travel Hard Case", cert: "CE/FCC/RoHS/UN38.3", pcs: 12, dim: "54x40x32", cbm: 0.069, gw: 14.2, moq: 5, batt: true },
+      { sku: "SZ12-OC23", cat: "oral", catEn: "Oral & Grooming Care", nameEn: "UV-C Sterilizing Wall/Travel Ultrasonic Dental Retainer Cleaner", modEn: "45,000 Hz 316L Tank + 275nm UV-C LED (200ml)", cert: "CE-LVD/FCC/RoHS", pcs: 20, dim: "52x38x30", cbm: 0.059, gw: 13.9, moq: 5, batt: false },
+      { sku: "SZ12-OC24", cat: "oral", catEn: "Oral & Grooming Care", nameEn: "Ceramic-Blade SkinSafe IPX7 Waterproof Body & Beard Trimmer", modEn: "7000 RPM Low-Noise Motor + LED Spotlight · 1200mAh", cert: "CE/FCC/RoHS/UN38.3", pcs: 30, dim: "50x36x28", cbm: 0.050, gw: 12.9, moq: 5, batt: true }
     ];
 
     var QC_STEPS = [
-      { std: "IQC · IEC 62133 / RoHS", titleEn: "Incoming Cell, Motor & RoHS XRF Screening", titleZh: "来料认证锂电芯分容配组、无刷电机动平衡与 RoHS 光谱筛查", descEn: "Every lithium cell lot is verified for UN38.3/IEC 62133 compliance and internal-resistance matching; housings pass XRF heavy-metal RoHS 2.0 screening.", descZh: "逐批核验 UN38.3 电芯内阻一致性与 BMS 过充过放保护阈值，外壳与镀层经 XRF 环保光谱全检。" },
-      { std: "100% 24h Powered Burn-In", titleEn: "24-Hour Full-Load PCBA, Heater & Pump Aging Rack", titleZh: "100% 整机 24 小时满载通电老化测试（雾化泵/温控/红光模组）", descEn: "Finished units run continuous 24-hour powered duty cycles on ESD aging racks while monitoring current draw, NTC thermal cutoff, and mist output stability.", descZh: "全部成品上架执行 24 小时连续通电循环老化，实时监测工作电流纹波、NTC 恒温断电保护与冷喷出雾稳定性。" },
-      { std: "CE-EMC / Hi-Pot / IPX7", titleEn: "Hi-Pot Dielectric Safety, Acoustic <28dB & IPX7 Leak Test", titleZh: "高压绝缘耐压安规测试、静音暗室分贝检测与 IPX7 正负压气密全检", descEn: "AC hair appliances clear 1,500V/3,000V Hi-Pot and earth-bond checks; oral/beauty hardware passes automated air-pressure IPX7 waterproof leak testing.", descZh: "强电美发类 100% 过高压绝缘耐压测试，涉水冲牙器与美容仪逐台通过正负压差气密性防水测试。" },
-      { std: "UN38.3 / JZ-13 Palletizing", titleEn: "ISTA 1.2m Drop-Test Carton & Multi-Port Consolidation", titleZh: "1.2米六面跌落测试、无字防潮外箱打托与深圳/胶州仓集拼监装", descEn: "Rigid inner boxes pack into 5-ply plain kraft cartons (with complete UN38.3 sea/air transport dossiers) for Shenzhen FCL or Qingdao JZ-13 multi-factory consolidation.", descZh: "通过 1.2 米跌落测试的五层防潮无字外箱方正缠膜打托，随附完整 UN38.3 海空运鉴定书，支持深圳直发或胶州 JZ-13 合柜。" }
+      { std: "IQC · IEC 62133 / RoHS", titleEn: "Incoming Cell, Motor & RoHS XRF Screening", descEn: "Every lithium cell lot is verified for UN38.3/IEC 62133 compliance and internal-resistance matching; housings pass XRF heavy-metal RoHS 2.0 screening." },
+      { std: "100% 24h Powered Burn-In", titleEn: "24-Hour Full-Load PCBA, Heater & Pump Aging Rack", descEn: "Finished units run continuous 24-hour powered duty cycles on ESD aging racks while monitoring current draw, NTC thermal cutoff, and mist output stability." },
+      { std: "CE-EMC / Hi-Pot / IPX7", titleEn: "Hi-Pot Dielectric Safety, Acoustic <28dB & IPX7 Leak Test", descEn: "AC hair appliances clear 1,500V/3,000V Hi-Pot and earth-bond checks; oral/beauty hardware passes automated air-pressure IPX7 waterproof leak testing." },
+      { std: "UN38.3 / JZ-13 Palletizing", titleEn: "ISTA 1.2m Drop-Test Carton & Multi-Port Consolidation", descEn: "Rigid inner boxes pack into 5-ply plain kraft cartons (with complete UN38.3 sea/air transport dossiers) for Shenzhen FCL or Qingdao JZ-13 multi-factory consolidation." }
     ];
 
-    /* Elastic Framing: Never Over-Zoom or Crop Images Blurry in Split/Square Panes */
+    /* Elastic Framing: Full-Screen 9:16 Portrait on Mobile (<=767px), Crisp 16:9 on Desktop */
     function fitStage169() {
       var box = document.getElementById("stage-169");
       if (!box) return;
       var vw = window.innerWidth;
       var vh = window.innerHeight;
+      if (vw <= 767) {
+        box.style.width = "100vw";
+        box.style.height = "100dvh";
+        return;
+      }
       var fullCoverW = Math.max(vw, vh * (16 / 9)) * 1.025;
       var maxSharpW = vw * ((vw / Math.max(1, vh) >= 1.48) ? 1.14 : 1.04);
       var baseW = Math.min(fullCoverW, maxSharpW);
@@ -2129,6 +2378,31 @@
           "translate3d(" + ((1 - t5) * 32 + px * 20).toFixed(1) + "px, " + (py * 8).toFixed(1) + "px, 0) scale(1.015)";
       }
 
+      /* Gentle 1:1 Sharpness Parallax for Dedicated 9:16 Mobile Full-Screen Plates */
+      if (window.innerWidth <= 767) {
+        var cue = document.getElementById("mobile-scroll-cue");
+        if (cue) {
+          var cueOp = clamp01(1 - rangeProgress(p, 0.01, 0.09));
+          cue.style.opacity = cueOp.toFixed(3);
+          cue.style.pointerEvents = cueOp > 0.2 ? "auto" : "none";
+          cue.style.visibility = cueOp > 0.02 ? "visible" : "hidden";
+        }
+        var mPairs = [
+          ["img-s1-mobile", showS1, rangeProgress(p, 0.0, 0.23) * motionScale],
+          ["img-s2-mobile", showS2, rangeProgress(p, 0.18, 0.43) * motionScale],
+          ["img-s3-mobile", showS3, rangeProgress(p, 0.42, 0.66) * motionScale],
+          ["img-s4-mobile", showS4, rangeProgress(p, 0.62, 0.86) * motionScale],
+          ["img-s5-mobile", showS5, rangeProgress(p, 0.85, 1.0) * motionScale]
+        ];
+        for (var m = 0; m < mPairs.length; m++) {
+          var mEl = document.getElementById(mPairs[m][0]);
+          if (mEl && mPairs[m][1]) {
+            var mt = mPairs[m][2];
+            mEl.style.transform = "translate3d(0, " + ((0.5 - mt) * 14).toFixed(1) + "px, 0) scale(" + (1.008 + mt * 0.02).toFixed(4) + ")";
+          }
+        }
+      }
+
       updateBeatState("beat-2", p, 0.235, 0.26, 0.365, 0.39);
       updateBeatState("beat-3", p, 0.455, 0.48, 0.585, 0.61);
       updateBeatState("beat-4", p, 0.675, 0.70, 0.795, 0.82);
@@ -2246,26 +2520,8 @@
       }, 2500);
     }
 
-    function setLang(lang) {
-      currentLang = lang === "zh" ? "zh" : "en";
-      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
-      document.getElementById("lang-en-btn").classList.toggle("active", currentLang === "en");
-      document.getElementById("lang-zh-btn").classList.toggle("active", currentLang === "zh");
-
-      var dict = I18N[currentLang];
-      var nodes = document.querySelectorAll("[data-i18n]");
-      for (var i = 0; i < nodes.length; i++) {
-        var k = nodes[i].getAttribute("data-i18n");
-        if (dict[k] !== undefined) nodes[i].textContent = dict[k];
-      }
-
-      var sEl = document.getElementById("sku-search-input");
-      if (sEl) sEl.placeholder = dict.searchPlaceholder;
-      var bEl = document.getElementById("opt-buyer");
-      if (bEl) bEl.placeholder = dict.buyerPlaceholder;
-      var wEl = document.getElementById("opt-window");
-      if (wEl) wEl.placeholder = dict.windowPlaceholder;
-
+    function initEnglishCopy() {
+      document.documentElement.lang = "en";
       renderFlagshipMatrix();
       renderSkuTable();
       renderQcSteps();
@@ -2286,21 +2542,21 @@
     function renderFlagshipMatrix() {
       var wrap = document.getElementById("flagship-matrix-container");
       if (!wrap) return;
-      var isZh = currentLang === "zh";
+
       var html = "";
       for (var i = 0; i < FLAGSHIP_CARDS.length; i++) {
         var c = FLAGSHIP_CARDS[i];
         var tIdx = prodTabState[i] || 0;
-        var tabs = isZh ? c.tabsZh : c.tabsEn;
-        var rows = (isZh ? c.panelsZh : c.panelsEn)[tIdx];
+        var tabs = c.tabsEn;
+        var rows = c.panelsEn[tIdx];
         var src = getCurrentSlotSrc(c.slot, c.img);
         html += '<article class="prod-card">';
         html += '  <div class="prod-img-box"><img data-slot="' + c.slot + '" src="' + src + '" alt="' + c.sku + '" />';
-        html += '    <div class="prod-badges tabular"><span class="p-badge-dark">' + c.sku + '</span><span class="p-badge-light">' + (isZh ? c.packZh : c.packEn) + '</span></div>';
+        html += '    <div class="prod-badges tabular"><span class="p-badge-dark">' + c.sku + '</span><span class="p-badge-light">' + c.packEn + '</span></div>';
         html += '  </div>';
         html += '  <div class="prod-body">';
-        html += '    <h4 class="prod-h4">' + (isZh ? c.titleZh : c.titleEn) + '</h4>';
-        html += '    <p class="prod-desc">' + (isZh ? c.subZh : c.subEn) + '</p>';
+        html += '    <h4 class="prod-h4">' + c.titleEn + '</h4>';
+        html += '    <p class="prod-desc">' + c.subEn + '</p>';
         html += '    <div class="spec-tabs">';
         for (var t = 0; t < 3; t++) {
           html += '<button type="button" class="spec-tbtn' + (tIdx === t ? ' active' : '') + '" onclick="switchProdTab(' + i + ',' + t + ')">' + tabs[t] + '</button>';
@@ -2312,8 +2568,8 @@
         }
         html += '    </div>';
         html += '    <div class="prod-btns">';
-        html += '      <button type="button" class="btn-trial" onclick="quickAddBom(\'' + c.sku + '\', 1)">' + (isZh ? '+1 箱测样试单' : '+1 Trial Carton') + '</button>';
-        html += '      <button type="button" class="btn-bulk" onclick="quickAddBom(\'' + c.sku + '\', 5)">' + (isZh ? '+5 箱标准起订' : '+5 MOQ Cartons') + '</button>';
+        html += '      <button type="button" class="btn-trial" onclick="quickAddBom(\'' + c.sku + '\', 1)">' + '+1 Trial Carton' + '</button>';
+        html += '      <button type="button" class="btn-bulk" onclick="quickAddBom(\'' + c.sku + '\', 5)">' + '+5 MOQ Cartons' + '</button>';
         html += '    </div>';
         html += '  </div>';
         html += '</article>';
@@ -2339,7 +2595,7 @@
       var tbody = document.getElementById("sku-table-body");
       var countEl = document.getElementById("sku-showing-count");
       if (!tbody) return;
-      var isZh = currentLang === "zh";
+
       var matched = [];
       for (var i = 0; i < SKU_CATALOG.length; i++) {
         var s = SKU_CATALOG[i];
@@ -2356,35 +2612,35 @@
         var q = bomState[item.sku] || 0;
         html += '<tr class="' + (q > 0 ? 'in-bom' : '') + '">';
         html += '  <td style="font-weight:800;">' + item.sku + '</td>';
-        html += '  <td><div style="font-weight:700;">' + (isZh ? item.nameZh : item.nameEn) + '</div><div style="font-size:11px;color:var(--accent-teal);font-weight:600;">' + (isZh ? item.catZh : item.catEn) + '</div></td>';
-        html += '  <td>' + (isZh ? item.modZh : item.modEn) + '</td>';
+        html += '  <td><div style="font-weight:700;">' + item.nameEn + '</div><div style="font-size:11px;color:var(--accent-teal);font-weight:600;">' + item.catEn + '</div></td>';
+        html += '  <td>' + item.modEn + '</td>';
         html += '  <td>' + item.cert + '</td>';
         html += '  <td class="num">' + item.pcs + '</td>';
         html += '  <td class="num">' + item.dim + ' / ' + item.cbm.toFixed(3) + '</td>';
         html += '  <td class="num">' + item.gw.toFixed(1) + '</td>';
-        html += '  <td class="num">' + item.moq + (isZh ? ' 箱' : ' Ctns') + '</td>';
+        html += '  <td class="num">' + item.moq + ' Ctns' + '</td>';
         html += '  <td class="num"><div class="stepper"><button type="button" class="step-b" onclick="updateBomQty(\'' + item.sku + '\', -1)">-</button><span class="step-v">' + q + '</span><button type="button" class="step-b" onclick="updateBomQty(\'' + item.sku + '\', 1)">+</button></div></td>';
         html += '</tr>';
       }
       if (!matched.length) {
-        html = '<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--ink-muted);">' + (isZh ? '无匹配机型，请切换筛选条件。' : 'No matching hardware SKUs found.') + '</td></tr>';
+        html = '<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--ink-muted);">' + 'No matching hardware SKUs found.' + '</td></tr>';
       }
       tbody.innerHTML = html;
       if (countEl) {
-        countEl.textContent = isZh ? ("当前显示 " + matched.length + " / 24 款出口认证硬件 SKU") : ("Showing " + matched.length + " of 24 export SKUs");
+        countEl.textContent = ("Showing " + matched.length + " of 24 export SKUs");
       }
     }
 
     function renderQcSteps() {
       var box = document.getElementById("qc-steps-container");
       if (!box) return;
-      var isZh = currentLang === "zh";
+
       var html = "";
       for (var i = 0; i < QC_STEPS.length; i++) {
         var st = QC_STEPS[i];
         html += '<div style="padding:11px 13px;background:var(--bg-paper);border:1px solid var(--line-warm);border-radius:8px;">';
-        html += '  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong style="font-size:13px;">' + (isZh ? st.titleZh : st.titleEn) + '</strong><span style="font-size:11px;font-weight:700;color:var(--accent-teal);">' + st.std + '</span></div>';
-        html += '  <div style="font-size:12px;color:var(--ink-body);">' + (isZh ? st.descZh : st.descEn) + '</div>';
+        html += '  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong style="font-size:13px;">' + st.titleEn + '</strong><span style="font-size:11px;font-weight:700;color:var(--accent-teal);">' + st.std + '</span></div>';
+        html += '  <div style="font-size:12px;color:var(--ink-body);">' + st.descEn + '</div>';
         html += '</div>';
       }
       box.innerHTML = html;
@@ -2392,7 +2648,7 @@
 
     function quickAddBom(sku, delta) {
       updateBomQty(sku, delta);
-      showToast(currentLang === "zh" ? ("已加入装柜清单: " + sku + " (+" + delta + " 箱)") : ("Added to BOM: " + sku + " (+" + delta + " Cartons)"));
+      showToast("Added to BOM: " + sku + " (+" + delta + " Cartons)");
     }
 
     function updateBomQty(sku, delta) {
@@ -2427,18 +2683,18 @@
       }
       renderSkuTable();
       renderBomSummary();
-      showToast(currentLang === "zh" ? "已加载预设硬件装柜配比方案" : "Loaded hardware container preset");
+      showToast("Loaded hardware container preset");
     }
 
     function clearBom() {
       bomState = {};
       renderSkuTable();
       renderBomSummary();
-      showToast(currentLang === "zh" ? "已清空 BOM 清单" : "Cleared BOM");
+      showToast("Cleared BOM");
     }
 
     function renderBomSummary() {
-      var isZh = currentLang === "zh";
+
       var totalCtns = 0;
       var totalPcs = 0;
       var totalCbm = 0;
@@ -2460,12 +2716,12 @@
         totalCbm += lc;
         totalGw += lg;
         if (s.batt) battCtns += q;
-        listHtml += '<div class="bom-line"><div><strong>' + s.sku + '</strong> · ' + (isZh ? s.nameZh : s.nameEn) + '<div style="font-size:11px;color:var(--ink-muted);">' + lp.toLocaleString() + (isZh ? ' 台/套 · ' : ' units · ') + lc.toFixed(2) + ' CBM · ' + (s.batt ? 'UN38.3 Li-ion' : 'AC Mains') + '</div></div>';
+        listHtml += '<div class="bom-line"><div><strong>' + s.sku + '</strong> · ' + s.nameEn + '<div style="font-size:11px;color:var(--ink-muted);">' + lp.toLocaleString() + ' units · ' + lc.toFixed(2) + ' CBM · ' + (s.batt ? 'UN38.3 Li-ion' : 'AC Mains') + '</div></div>';
         listHtml += '<div class="stepper"><button type="button" class="step-b" onclick="updateBomQty(\'' + s.sku + '\', -1)">-</button><span class="step-v">' + q + '</span><button type="button" class="step-b" onclick="updateBomQty(\'' + s.sku + '\', 1)">+</button></div></div>';
       }
 
       if (!activeSkus) {
-        listHtml = '<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:12.5px;">' + (isZh ? '暂无已选机型，请点击上方“+ 继续挑选 24 款硬件 SKU”添加。' : 'No cartons staged yet. Click + Add / Edit 24 SKUs above.') + '</div>';
+        listHtml = '<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:12.5px;">' + 'No cartons staged yet. Click + Add / Edit 24 SKUs above.' + '</div>';
       }
 
       document.getElementById("bom-selected-list").innerHTML = listHtml;
@@ -2473,9 +2729,9 @@
       document.getElementById("stat-pcs").textContent = totalPcs.toLocaleString();
       document.getElementById("stat-cbm").textContent = totalCbm.toFixed(2);
       document.getElementById("stat-gw").textContent = Math.round(totalGw).toLocaleString();
-      document.getElementById("bom-sku-badge").textContent = isZh ? (activeSkus + " 款已选") : (activeSkus + " SKUs Active");
+      document.getElementById("bom-sku-badge").textContent = activeSkus + " SKUs Active";
 
-      var ctnTxt = totalCtns + (isZh ? " 箱" : " Ctns");
+      var ctnTxt = totalCtns + " Ctns";
       document.getElementById("corner-bom-count").textContent = ctnTxt;
       document.getElementById("dlg-bom-badge").textContent = ctnTxt;
 
@@ -2486,18 +2742,14 @@
       document.getElementById("util-pct-label").textContent = pct.toFixed(1) + "%";
 
       if (currentContainerMode === "lcl") {
-        document.getElementById("util-target-label").textContent = isZh ? "目标：JZ-13 集拼散货 / 试单 (参考 15.0 CBM)" : "Target: JZ-13 LCL / Trial Consolidation (15.0 CBM Ref)";
+        document.getElementById("util-target-label").textContent = "Target: JZ-13 LCL / Trial Consolidation (15.0 CBM Ref)";
       } else if (currentContainerMode === "20gp") {
-        document.getElementById("util-target-label").textContent = isZh ? "目标：20GP 平柜 (实用容积 28.0 CBM)" : "Target: 20GP FCL Container (28.0 CBM Cap)";
+        document.getElementById("util-target-label").textContent = "Target: 20GP FCL Container (28.0 CBM Cap)";
       } else {
-        document.getElementById("util-target-label").textContent = isZh ? "目标：40HQ 高柜 (实用容积 68.0 CBM)" : "Target: 40HQ FCL Container (68.0 CBM Cap)";
+        document.getElementById("util-target-label").textContent = "Target: 40HQ FCL Container (68.0 CBM Cap)";
       }
 
-      document.getElementById("util-advice-text").textContent = totalCbm === 0
-        ? (isZh ? "选择箱数后自动测算标准托盘数与 UN38.3 锂电报关箱数。" : "Select cartons to calculate pallets and UN38.3 lithium-battery carton ratio.")
-        : (isZh
-          ? ("预估打托 (1.2x1.0m): 约 " + pallets + " 托 · 含内置锂电 UN3481 共 " + battCtns + " 箱（随附 UN38.3/MSDS）")
-          : ("Est. Pallets (1.2x1.0m): " + pallets + " · Includes " + battCtns + " UN3481 Li-ion cartons (UN38.3/MSDS ready)"));
+      document.getElementById("util-advice-text").textContent = totalCbm === 0 ? "Select cartons to calculate pallets and UN38.3 lithium-battery carton ratio." : ("Est. Pallet Load (1.2x1.0m): ~" + pallets + " Pallets · Lithium UN3481 Cartons: " + battCtns + " Ctns (UN38.3/MSDS included)");
 
       refreshInquiryText();
     }
@@ -2507,7 +2759,6 @@
     }
 
     function refreshInquiryText() {
-      var isZh = currentLang === "zh";
       var mktEl = document.getElementById("opt-market");
       var cmfEl = document.getElementById("opt-cmf");
       var trmEl = document.getElementById("opt-trim");
@@ -2516,31 +2767,17 @@
       var win = sanitizeNoAsterisk(document.getElementById("opt-window").value.trim());
 
       var lines = [];
-      if (isZh) {
-        lines.push("SASUPPLY 出口询盘单 - SZ-12 深圳个护小家电与便携雾化硬件基地");
-        lines.push("收件人: Wade Zuo (Sales Director) | Junhong (Qingdao) International Trading Co., Ltd.");
-        lines.push("--------------------------------------------------");
-        if (buyer) lines.push("采购方与目的港: " + buyer);
-        lines.push("电压插头与认证: " + mktEl.options[mktEl.selectedIndex].text);
-        lines.push("机身 CMF 配色: " + cmfEl.options[cmfEl.selectedIndex].text);
-        lines.push("打标与礼盒内托: " + trmEl.options[trmEl.selectedIndex].text);
-        lines.push("贸易与锂电物流: " + incEl.options[incEl.selectedIndex].text);
-        if (win) lines.push("期望交期窗口: " + win);
-        lines.push("--------------------------------------------------");
-        lines.push("已选硬件机型箱规明细:");
-      } else {
-        lines.push("SASUPPLY B2B EXPORT RFQ - FACILITY SZ-12 PERSONAL CARE & ATOMIZATION BASE");
-        lines.push("Attn: Wade Zuo (Sales Director) | Junhong (Qingdao) International Trading Co., Ltd.");
-        lines.push("--------------------------------------------------");
-        if (buyer) lines.push("Buyer & Destination: " + buyer);
-        lines.push("Voltage, Plug & Certs: " + mktEl.options[mktEl.selectedIndex].text);
-        lines.push("CMF Colorway Mix: " + cmfEl.options[cmfEl.selectedIndex].text);
-        lines.push("OEM Logo & Gift Box: " + trmEl.options[trmEl.selectedIndex].text);
-        lines.push("Incoterm & Battery Docs: " + incEl.options[incEl.selectedIndex].text);
-        if (win) lines.push("Target Delivery Window: " + win);
-        lines.push("--------------------------------------------------");
-        lines.push("SELECTED APPLIANCE SKU & MASTER CARTON BREAKDOWN:");
-      }
+      lines.push("SASUPPLY B2B EXPORT RFQ - FACILITY SZ-12 PERSONAL CARE & ATOMIZATION BASE");
+      lines.push("Attn: Wade Zuo (Sales Director) | Junhong (Qingdao) International Trading Co., Ltd.");
+      lines.push("--------------------------------------------------");
+      if (buyer) lines.push("Buyer & Destination: " + buyer);
+      lines.push("Voltage, Plug & Certs: " + mktEl.options[mktEl.selectedIndex].text);
+      lines.push("CMF Colorway Mix: " + cmfEl.options[cmfEl.selectedIndex].text);
+      lines.push("OEM Logo & Gift Box: " + trmEl.options[trmEl.selectedIndex].text);
+      lines.push("Incoterm & Battery Docs: " + incEl.options[incEl.selectedIndex].text);
+      if (win) lines.push("Target Delivery Window: " + win);
+      lines.push("--------------------------------------------------");
+      lines.push("SELECTED APPLIANCE SKU & MASTER CARTON BREAKDOWN:");
 
       var totalCtns = 0;
       var totalPcs = 0;
@@ -2560,23 +2797,18 @@
         totalCbm += lc;
         totalGw += lg;
         if (s.batt) battCtns += q;
-        lines.push(idx + ". [" + s.sku + "] " + (isZh ? s.nameZh : s.nameEn) + " | " + q + (isZh ? " 箱 (" : " Ctns (") + lp + (isZh ? " 台/套) | " : " Units) | ") + lc.toFixed(2) + " CBM | " + lg.toFixed(1) + " kg");
+        lines.push(idx + ". [" + s.sku + "] " + s.nameEn + " | " + q + " Ctns (" + lp + " Units) | " + lc.toFixed(2) + " CBM | " + lg.toFixed(1) + " kg");
         idx++;
       }
 
       if (idx === 1) {
-        lines.push(isZh ? "(暂未勾选具体机型，请发送 SZ-12 完整规格书与 CMF 色板报价)" : "(No specific SKUs staged yet - requesting SZ-12 spec catalog & CMF sample kit)");
+        lines.push("(No specific SKUs staged yet - requesting SZ-12 spec catalog & CMF sample kit)");
       }
 
       var pallets = totalCbm > 0 ? Math.max(1, Math.ceil(totalCbm / 1.45)) : 0;
       lines.push("--------------------------------------------------");
-      if (isZh) {
-        lines.push("汇总: 共 " + totalCtns + " 箱 (含内置锂电 " + battCtns + " 箱) | " + totalPcs + " 台/套 | " + totalCbm.toFixed(2) + " CBM | " + Math.round(totalGw) + " kg | 约 " + pallets + " 托");
-        lines.push("请提供 FOB/到岸阶梯报价、功能样机周期及 CE/FCC/UN38.3 认证清单。");
-      } else {
-        lines.push("TOTALS: " + totalCtns + " Cartons (" + battCtns + " UN38.3 Li-ion Ctns) | " + totalPcs + " Units | " + totalCbm.toFixed(2) + " CBM | " + Math.round(totalGw) + " kg G.W. | Est. " + pallets + " Pallet(s)");
-        lines.push("Please provide tiered FOB/landed pricing, engineering sample lead time, and CE/FCC/UN38.3 certificate copies.");
-      }
+      lines.push("TOTALS: " + totalCtns + " Cartons (" + battCtns + " UN38.3 Li-ion Ctns) | " + totalPcs + " Units | " + totalCbm.toFixed(2) + " CBM | " + Math.round(totalGw) + " kg G.W. | Est. " + pallets + " Pallet(s)");
+      lines.push("Please provide tiered FOB/landed pricing, engineering sample lead time, and CE/FCC/UN38.3 certificate copies.");
 
       var clean = sanitizeNoAsterisk(lines.join("\n"));
       var box = document.getElementById("inquiry-preview-text");
@@ -2591,7 +2823,7 @@
 
     function sendEmailInquiry() {
       var txt = refreshInquiryText();
-      var subj = currentLang === "zh" ? "SASUPPLY SZ-12 深圳个护小家电与雾化硬件 BOM 询盘单" : "SASUPPLY SZ-12 Personal Care & Atomization Hardware BOM RFQ";
+      var subj = "SASUPPLY SZ-12 Personal Care & Atomization Hardware BOM RFQ";
       window.location.href = "mailto:wade@sasupply.cn?cc=base@sasupply.cn&subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(txt);
     }
 
@@ -2600,7 +2832,7 @@
       var box = document.getElementById("inquiry-preview-text");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(function () {
-          showToast(currentLang === "zh" ? "已复制零星号纯文本询盘单" : "Copied plain-text BOM inquiry");
+          showToast("Copied plain-text BOM inquiry");
         }).catch(function () {
           fallbackCopy(box);
         });
@@ -2615,7 +2847,7 @@
       el.select();
       try {
         document.execCommand("copy");
-        showToast(currentLang === "zh" ? "已复制纯文本询盘单" : "Copied plain-text inquiry");
+        showToast("Copied plain-text inquiry");
       } catch (e) {}
     }
 
@@ -2625,6 +2857,68 @@
         if (imgs[i].decode) imgs[i].decode().catch(function () {});
       }
     }
+
+    /* DEV-ONLY-JS-START */
+    var defaultSlotMap = {};
+
+    function initDevDrawer() {
+      var imgs = document.querySelectorAll("img[data-slot]");
+      for (var i = 0; i < imgs.length; i++) {
+        var s = imgs[i].getAttribute("data-slot");
+        if (!defaultSlotMap[s]) defaultSlotMap[s] = imgs[i].getAttribute("src");
+        try {
+          var saved = localStorage.getItem("sasupply_sz12_p_" + s);
+          if (saved) imgs[i].setAttribute("src", saved);
+        } catch (e) {}
+      }
+      var wrap = document.getElementById("dev-drawer-slots");
+      if (wrap) {
+        var keys = Object.keys(defaultSlotMap);
+        var html = "";
+        for (var k = 0; k < keys.length; k++) {
+          var sid = keys[k];
+          html += '<div class="dev-slot"><strong>' + sid + '</strong><input type="file" accept="image/*" onchange="handleSlotUpload(\'' + sid + '\', this)" /></div>';
+        }
+        wrap.innerHTML = html;
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.shiftKey && (e.key === "D" || e.key === "d")) {
+          var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+          if (tag === "input" || tag === "textarea" || tag === "select") return;
+          e.preventDefault();
+          toggleDevDrawer();
+        }
+      });
+    }
+
+    function toggleDevDrawer() {
+      var d = document.getElementById("dev-asset-drawer");
+      if (d) d.classList.toggle("open");
+    }
+
+    function handleSlotUpload(slotId, inputEl) {
+      if (!inputEl.files || !inputEl.files[0]) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var url = ev.target.result;
+        var list = document.querySelectorAll('img[data-slot="' + slotId + '"]');
+        for (var i = 0; i < list.length; i++) list[i].setAttribute("src", url);
+        try { localStorage.setItem("sasupply_sz12_p_" + slotId, url); } catch (e) {}
+        showToast("Updated layer/slot: " + slotId);
+      };
+      reader.readAsDataURL(inputEl.files[0]);
+    }
+
+    function resetAllSlots() {
+      for (var sid in defaultSlotMap) {
+        if (!Object.prototype.hasOwnProperty.call(defaultSlotMap, sid)) continue;
+        var list = document.querySelectorAll('img[data-slot="' + sid + '"]');
+        for (var i = 0; i < list.length; i++) list[i].setAttribute("src", defaultSlotMap[sid]);
+        try { localStorage.removeItem("sasupply_sz12_p_" + sid); } catch (e) {}
+      }
+      showToast("Restored all default layers");
+    }
+    /* DEV-ONLY-JS-END */
 
     window.addEventListener("resize", fitStage169);
 
@@ -2648,6 +2942,10 @@
           if (ev.target === this) closeDialog(this.id);
         });
       }
+
+      /* DEV-ONLY-INIT-START */
+      initDevDrawer();
+      /* DEV-ONLY-INIT-END */
 
       targetP = readScrollP();
       smoothP = targetP;

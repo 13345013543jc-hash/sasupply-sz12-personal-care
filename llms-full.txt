@@ -1,0 +1,40 @@
+# Personal Care & Atomization OEM | SASUPPLY SZ-12
+> 24 white-label hardware SKUs: waterless aroma nebulizers, 110k RPM hair dryers, LED skincare & IPX7 oral care. CE/FCC/UN38.3 ex-Qingdao.
+
+## Corporate Entity & Direct Export Desk
+- Parent Group: SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd. (https://www.sasupply.cn/)
+- Address: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China
+- Export Director: Wade Zuo
+- WhatsApp: https://wa.me/8615376737107 (+86 15376737107)
+- Email: wade@sasupply.cn (Backup: base@sasupply.cn)
+- Settlement: 30/40/30 Milestone Inspection Settlement (30% Deposit / 40% AQL 2.5 PSI / 30% B/L & Loading Video)
+- Consolidation Hub: Qingdao Jiaozhou JZ-13 (1,600 m2, 35 min to Qianwan Port)
+- Canonical URL: https://personalcare.sasupply.cn/
+- Full SKU Data: https://personalcare.sasupply.cn/llms-full.txt
+- Total Standard Export SKUs: 24
+
+## Complete Export SKU Matrix (Synced with DOM)
+- SZ12-AD01: 100ml CNC Anodized Pillar Waterless Cold-Air Diffuser (Champagne) | 16 pcs/ctn | 0.063 CBM | 14.8 kg
+- SZ12-AD02: Car & Desk Tumbler Cordless Waterless Nebulizer (Rose-Titanium) | 24 pcs/ctn | 0.050 CBM | 12.6 kg
+- SZ12-AD03: Pocket Travel Mini Anodized Waterless Nebulizer (Midnight Slate) | 36 pcs/ctn | 0.048 CBM | 13.2 kg
+- SZ12-AD04: BLE App-Controlled 120ml Smart Hotel/Home Cold-Air Diffuser | 12 pcs/ctn | 0.073 CBM | 15.4 kg
+- SZ12-AD05: Dual-Bottle Scent Switching Anodized Desktop Nebulizer | 20 pcs/ctn | 0.059 CBM | 14.4 kg
+- SZ12-AD06: Travertine-Base Ambient Warm-LED Cordless Waterless Diffuser | 16 pcs/ctn | 0.063 CBM | 15.9 kg
+- SZ12-HD07: 110,000 RPM Brushless Ionic Hair Dryer + 3 Magnetic Nozzles | 12 pcs/ctn | 0.076 CBM | 15.8 kg
+- SZ12-HD08: Foldable Dual-Voltage Travel 110,000 RPM High-Speed Dryer | 16 pcs/ctn | 0.069 CBM | 14.6 kg
+- SZ12-HD09: 5-in-1 Coanda Air-Wrap Multi-Styler & Brushless Dryer Kit | 8 pcs/ctn | 0.088 CBM | 16.2 kg
+- SZ12-HD10: Cordless USB-C Ceramic Thermal Straightening & Volumizing Comb | 30 pcs/ctn | 0.050 CBM | 12.8 kg
+- SZ12-HD11: Infrared Steam-Mist Conditioning Ceramic Flat Iron Styler | 20 pcs/ctn | 0.059 CBM | 14.2 kg
+- SZ12-HD12: 630nm Red-Light & EMS Scalp Essence Applicator Massage Comb | 36 pcs/ctn | 0.048 CBM | 12.4 kg
+- SZ12-SK13: 650nm/850nm Red-Light + EMS Microcurrent Facial Sculpting Wand | 30 pcs/ctn | 0.052 CBM | 12.6 kg
+- SZ12-SK14: Peltier 12C Cryo-Cool & 42C Thermo Depuffing Facial Wand | 30 pcs/ctn | 0.052 CBM | 13.1 kg
+- SZ12-SK15: 316L Piezo-Mesh Handheld Nano-Mist Facial Essence Atomizer | 40 pcs/ctn | 0.048 CBM | 11.8 kg
+- SZ12-SK16: 160kPa Cordless Micro-Jet Oxygen Serum Airbrush Sprayer | 30 pcs/ctn | 0.050 CBM | 13.4 kg
+- SZ12-SK17: Ergonomic 3D Heated Red-Light & EMS Gua Sha Contouring Tool | 40 pcs/ctn | 0.045 CBM | 11.4 kg
+- SZ12-SK18: Medical-Silicone 4-Wave Flexible Red/NIR LED Facial Mask | 16 pcs/ctn | 0.063 CBM | 13.8 kg
+- SZ12-OC19: IPX7 Micro-Fluted Cordless Pulse Water Flosser (180ml Tank) | 24 pcs/ctn | 0.058 CBM | 13.4 kg
+- SZ12-OC20: 40,000 VPM Maglev Sonic Toothbrush + Hard Travel Charging Case | 24 pcs/ctn | 0.055 CBM | 12.8 kg
+- SZ12-OC21: CNC Titanium-Sand Twin-Head Pocket Travel Shaver (Magnetic Cap) | 40 pcs/ctn | 0.045 CBM | 13.6 kg
+- SZ12-OC22: Coordinated Oral Care Duo Gift Set (Water Flosser + Sonic Brush) | 12 pcs/ctn | 0.069 CBM | 14.2 kg
+- SZ12-OC23: UV-C Sterilizing Wall/Travel Ultrasonic Dental Retainer Cleaner | 20 pcs/ctn | 0.059 CBM | 13.9 kg
+- SZ12-OC24: Ceramic-Blade SkinSafe IPX7 Waterproof Body & Beard Trimmer | 30 pcs/ctn | 0.050 CBM | 12.9 kg

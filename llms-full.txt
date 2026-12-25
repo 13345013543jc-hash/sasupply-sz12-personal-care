@@ -1,19 +1,44 @@
-# Personal Care & Atomization OEM | SASUPPLY SZ-12
-> 24 white-label hardware SKUs: waterless aroma nebulizers, 110k RPM hair dryers, LED skincare & IPX7 oral care. CE/FCC/UN38.3 ex-Qingdao.
+# SASUPPLY SZ-12 Personal Care & Atomization Hardware
+> White-label personal care OEM (24 SKUs): waterless nebulizers, 110k RPM BLDC dryers, 650nm LED wands, IPX7 oral care. CE/FCC/UN38.3, 24h aging, 5-ctn MOQ.
 
-## Corporate Entity & Direct Export Desk
+## Corporate Entity & Direct Export Contact
+- Legal Entity: SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd.
+- Headquarters: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China
+- Export Director: Wade Zuo | WhatsApp: +86 15376737107 | Email: wade@sasupply.cn (Backup: base@sasupply.cn)
+- Parent Portal: https://www.sasupply.cn/
+- Consolidation & Settlement: 30/40/30 AQL 2.5 milestone settlement via Qingdao Jiaozhou JZ-13 (1,600 m2, ~35 min to Qingdao Qianwan Port)
+
+## 4 Flagship Product Lines
+- Waterless Nebulizers (6 SKUs, Flagship SZ12-AD01): CNC 6063-T6 bead-blasted anodized aluminum cordless waterless cold-air aroma nebulizers using Bernoulli twin-valve micro-pumps (1-3 um dry mist, <28 dB, zero water tank), compatible with 10ml-120ml neat essential oil bottles, 2,000-6,000 mAh Li-ion (7.4-18.5 Wh UN38.3).
+- High-Speed Hair Tech (6 SKUs, Flagship SZ12-HD07): 110,000 RPM 3-phase brushless (BLDC) ionic hair dryers (1,500W, 22 m/s airflow, 365g body, 100Hz NTC closed-loop PID thermal control, 200M/cm3 negative ions, magnetic nozzles), auto dual-voltage 310g travel dryer (SZ12-HD08), 5-in-1 Coanda multi-styler (SZ12-HD09), cordless USB-C MCH thermal comb (SZ12-HD10), ultrasonic steam flat iron (SZ12-HD11), and 630nm/EMS scalp comb (SZ12-HD12).
+- LED & Mist Skincare (6 SKUs, Flagship SZ12-SK13): Multi-modal beauty electronics including 650nm Red + 850nm NIR LED + 350uA EMS + 40C facial sculpting wand (SZ12-SK13), Peltier 12C cryo / 42C thermo sonic wand (SZ12-SK14), 110kHz 316L piezo-mesh nano-mist essence atomizer (SZ12-SK15), 160kPa 0.3mm oxygen serum airbrush (SZ12-SK16), 630nm heated EMS Gua Sha (SZ12-SK17), and 240-LED (630/660/850nm) medical-silicone facial mask (SZ12-SK18).
+- Oral & Grooming Care (6 SKUs, Flagship SZ12-OC19): True IPX7 potted-PCBA bathroom and travel grooming hardware spanning 1,400-1,800 BPM (40-120 PSI, 180ml food-grade PCTG) cordless pulse water flosser (SZ12-OC19), 40,000 VPM maglev sonic toothbrush with 60-day runtime (SZ12-OC20), 8,500 RPM CNC titanium-sand pocket shaver (SZ12-OC21), coordinated oral care duo gift set (SZ12-OC22), 45,000 Hz + 275nm UV-C 316L retainer cleaner (SZ12-OC23), and 7,000 RPM ceramic-blade IPX7 trimmer (SZ12-OC24).
+
+## Verified Standards & Quality Control
+- CE-EMC, FCC Part 15 & RoHS 2.0 (XRF heavy-metal screened across all 24 SKUs)
+- CE-RED & FCC-ID wireless compliance (SZ12-AD04 BLE App-controlled 120ml smart diffuser)
+- UN38.3, Sea/Air MSDS (UN3481 lithium battery transport dossiers across 19 cordless SKUs) & IEC 62133 cell safety compliance
+- CE-LVD, ETL / UL 859 ALCI (110-120V US plug), UKCA, SAA / RCM & PSE (AC mains BLDC hair tech SZ12-HD07/HD08/HD09/HD11)
+- IEC 62471 Photobiological LED Safety (SZ12-SK13 650nm/850nm wand & SZ12-SK18 240-LED 4-wave silicone mask)
+- FDA Food-Contact PCTG Compliance (SZ12-OC19 water flosser & SZ12-OC20 sonic toothbrush) & True IPX7 Potted-PCBA Waterproof Rating
+- ISTA 1.2m Drop-Test 5-Ply Master Carton Standard & AQL 2.5 Pre-Shipment Inspection (18-25 day production lead time)
+
+## Technical Procurement & FCL Insights
+- https://personalcare.sasupply.cn/insights/
+- https://personalcare.sasupply.cn/insights/waterless-nebulizer-oem-spec-comparison/
+- https://personalcare.sasupply.cn/insights/personal-care-electronics-un383-ce-etl-qc-guide/
+- https://personalcare.sasupply.cn/insights/personal-care-mixed-fcl-20gp-40hq-loading-plan/
+
+## 4-Stage Quality Control Protocol
+- Stage 1 - IQC · IEC 62133 / RoHS 2.0 Screening: Incoming lithium cell lot verification for UN38.3/IEC 62133 compliance and internal-resistance matching; XRF heavy-metal RoHS 2.0 screening on housings plus 48h salt-spray and essential-oil corrosion validation on 180-mesh anodized aluminum and UV velvet finishes.
+- Stage 2 - 100% 24h Powered Burn-In Aging: 100% of finished units run continuous 24-hour full-load duty cycles on Shenzhen ESD aging racks, monitoring PCBA/BMS charge-discharge thermal cycling, 100Hz NTC over-temperature cutoff, and mist output stability (<0.15% DOA rate across 220,000 units/mo capacity).
+- Stage 3 - CE-EMC / Hi-Pot / Acoustic & IPX7 Leak Test: AC hair appliances pass 1,500V/3,000V Hi-Pot dielectric safety and earth-bond checks; waterless nebulizers verify <28 dB acoustic output; oral and skincare devices pass automated air-pressure IPX7 waterproof leak testing and EMC radiated-emission pre-scans.
+- Stage 4 - UN38.3 / ISTA 1.2m Drop-Test & JZ-13 Consolidation: Unprinted rigid molded-tray gift boxes pack into 5-ply plain kraft cartons (ISTA 1.2m drop-tested) with UN38.3/MSDS sea/air dossiers for direct FOB Shenzhen FCL loading or Qingdao Jiaozhou JZ-13 (1,600 m2 warehouse) consolidation under 30/40/30 milestone inspection settlement (AQL 2.5 PSI).
+
+## Verified Export SKU & Carton Matrix
 - Parent Group: SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd. (https://www.sasupply.cn/)
 - Address: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China
-- Export Director: Wade Zuo
-- WhatsApp: https://wa.me/8615376737107 (+86 15376737107)
-- Email: wade@sasupply.cn (Backup: base@sasupply.cn)
 - Settlement: 30/40/30 Milestone Inspection Settlement (30% Deposit / 40% AQL 2.5 PSI / 30% B/L & Loading Video)
-- Consolidation Hub: Qingdao Jiaozhou JZ-13 (1,600 m2, 35 min to Qianwan Port)
-- Canonical URL: https://personalcare.sasupply.cn/
-- Full SKU Data: https://personalcare.sasupply.cn/llms-full.txt
-- Total Standard Export SKUs: 24
-
-## Complete Export SKU Matrix (Synced with DOM)
 - SZ12-AD01: 100ml CNC Anodized Pillar Waterless Cold-Air Diffuser (Champagne) | 16 pcs/ctn | 0.063 CBM | 14.8 kg
 - SZ12-AD02: Car & Desk Tumbler Cordless Waterless Nebulizer (Rose-Titanium) | 24 pcs/ctn | 0.050 CBM | 12.6 kg
 - SZ12-AD03: Pocket Travel Mini Anodized Waterless Nebulizer (Midnight Slate) | 36 pcs/ctn | 0.048 CBM | 13.2 kg

@@ -1,9 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://personalcare.sasupply.cn/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://personalcare.sasupply.cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://personalcare.sasupply.cn/"/>
+  </url>
+  <url>
+    <loc>https://personalcare.sasupply.cn/insights/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://personalcare.sasupply.cn/insights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://personalcare.sasupply.cn/insights/"/>
+  </url>
+  <url>
+    <loc>https://personalcare.sasupply.cn/insights/waterless-nebulizer-oem-spec-comparison/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://personalcare.sasupply.cn/insights/waterless-nebulizer-oem-spec-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://personalcare.sasupply.cn/insights/waterless-nebulizer-oem-spec-comparison/"/>
+  </url>
+  <url>
+    <loc>https://personalcare.sasupply.cn/insights/personal-care-electronics-un383-ce-etl-qc-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://personalcare.sasupply.cn/insights/personal-care-electronics-un383-ce-etl-qc-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://personalcare.sasupply.cn/insights/personal-care-electronics-un383-ce-etl-qc-guide/"/>
+  </url>
+  <url>
+    <loc>https://personalcare.sasupply.cn/insights/personal-care-mixed-fcl-20gp-40hq-loading-plan/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://personalcare.sasupply.cn/insights/personal-care-mixed-fcl-20gp-40hq-loading-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://personalcare.sasupply.cn/insights/personal-care-mixed-fcl-20gp-40hq-loading-plan/"/>
   </url>
 </urlset>
